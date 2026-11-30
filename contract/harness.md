@@ -31,7 +31,7 @@ A skill that needs the main agent on a tier says so; on another tier the agent s
 
 ## Actions
 
-- **ask the user** — print the question with everything it needs (lists, tables, the preview) as a plain message and
+- **ask the user** — print the question with everything it needs as a plain message and
   end the turn. The user's reply answers it. A short choice with no content to show may use the harness's question
   tool.
 - **invoke a skill** — a skill names another as `/<name>`; the mapping below says how to load it. A skill that is not
