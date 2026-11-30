@@ -18,11 +18,15 @@ reaches the command line or the chat.
 
 ## Open a pull request
 
-1. Check all three, stop and name the failing one:
+1. Check all, stop and name the failing one:
    - the current branch is a task or part branch of `docs/agents/git.md` «Branches», never the main branch;
    - `git status --porcelain` is empty;
-   - `git log --oneline <main>..HEAD` lists commits.
-2. A batch of the ticket map → its `Agent review` gate is ticked; unticked → stop and suggest `/review-diff`.
+   - `git log --oneline <main>..HEAD` lists commits;
+   - the risk is known and still fits the diff ([description.md](description.md) «Build» step 3);
+   - no question waits for the developer. An open choice from the task folder, the diff or the session → ask it in the
+     chat now, before the push: the pull request carries the answer, never the question.
+2. A batch of the ticket map → its `Agent review` gate is ticked; unticked → stop and
+   give the developer the block of `~/.agents/skills/review-diff/prompt.md`.
 3. Push only what the remote does not have yet:
    - `git rev-parse --abbrev-ref @{upstream}` fails → `git push -u origin <branch>`;
    - it resolves and `git log --oneline @{upstream}..HEAD` lists commits → `git push`;
@@ -58,4 +62,4 @@ reaches the command line or the chat.
 5. Reply in each worked thread: `Fixed in <short sha>`, the answer, the objection, or the new ticket. The developer
    resolves threads.
 
-_Last modified: 2026-11-11_
+_Last modified: 2026-12-01_

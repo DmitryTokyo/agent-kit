@@ -143,8 +143,9 @@ batches in «After» is ticked.
   it; `/orchestrate` also appends ` — <short commit hash>`.
 - «After» — the sections whose gates gate this one, by part name; `—` for none.
 - Gates, in this order, each ticked by:
-  - `Agent review` — always; `/develop` after it closes every finding of the review file, or
-    `/review-diff` when the review has none;
+  - `Agent review` — always, by another model than the author (`/review-diff` «Another model reviews»); `/develop`
+    after it closes every finding of the review file, `/triage-review` when all are skipped, or `/review-diff` when
+    the review has none;
   - `Developer review` — only when `plan-human.md` «Developer review» is `yes`; the user ticks it on the pull request;
   - `Manual check` — only when the part has a check ticket; the user, once every case of it is ticked.
 
@@ -229,4 +230,4 @@ The user ticks every case in the product. A failed case becomes a new ticket of 
   them as `Mode`, `no tests`, `Gates`, `Agent review`, `Manual check`.
 - English, wrapped at 120 characters. UI texts and button labels stay verbatim.
 
-_Last modified: 2026-11-26_
+_Last modified: 2026-12-01_

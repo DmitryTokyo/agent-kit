@@ -80,7 +80,8 @@ Version: <N>
 
 1. The epic: find it in the tracker (an epic is what `docs/agents/issue-tracker.md` «Conventions» says); none →
    create it with the epic's Problem / Goal / Links and the design summary in 3–5 lines.
-2. Each task through `/create-task`, inside the epic, Product Value and Work Type confirmed once for all of them;
+2. Each task through `/create-task`, inside the epic, Product Value and Work Type confirmed once for all of them, the
+   drafts shown in one message;
    «blocks» relations from the `Blocked by` column. Write each key into the table.
 3. No task folders: `.ai/tasks/` holds only the work in progress, and the roadmap table is the queue. A task's
    folder and its link into the epic appear when `/create-plan` starts it.
@@ -95,4 +96,4 @@ The epic link, each task with its key, link and blockers, and the next step:
 A roadmap changed after approval: ask the user with the changed lines, raise `Version`, update the tracker, copy the
 new version.
 
-_Last modified: 2026-11-11_
+_Last modified: 2026-12-01_

@@ -25,7 +25,7 @@ command line or the chat.
 5. The branch is a part of the ticket map and its section has gates the user has not ticked → skip the branch, name
    the gates.
 6. Update the tracker task `<KEY>-N` through the tools of `docs/agents/issue-tracker.md`: append `- PR: <link>` to its
-   `Links` section (no section → add one at the end), the rest unchanged. The task is **finished** when it has no
+   `Links` section (no section → add one at the end, before `History`), the rest unchanged. The task is **finished** when it has no
    ticket map, or every section of the map has its branch merged → move it to the Done status of
    `issue-tracker.md` «Conventions».
 7. `git switch <main> && git pull --ff-only`, then `git branch -D <branch>` for each merged branch that exists locally:
@@ -45,4 +45,4 @@ command line or the chat.
 9. Report per task: the key, the pull request links, what was done, the epic when one moved or finished. List
    skipped branches with the reason.
 
-_Last modified: 2026-11-11_
+_Last modified: 2026-12-01_

@@ -48,12 +48,10 @@ then tick the checklist and set `Status: done`; once committed, tick its line in
 
 ### A review file
 
-Input is a review file from `.ai/tasks/<key>-N-*/reviews/` → it says what to fix in its «Fixer» line: every open
-`issue` and every item at `decision: fix`. A `decision: ?` left → stop and ask the user to set it in the file, naming
-those IDs. A finding that changes approved behaviour, or that you disagree with → ask the user. Existing tests are
+Input is a review file from `.ai/tasks/<key>-N-*/reviews/` → fix every item at
+`decision: fix`. An item without a decision or at `decision: ?` → stop and run `/triage-review`. A finding that changes approved behaviour, or that you disagree with → ask the user. Existing tests are
 the check, new ones only when the finding asks for them. Each fixed item gets its box ticked and one `fixed:` line; the
-fixes are one commit per `/git-commit-message`, at most 100 lines of production code. No open `issue` or
-`decision: fix` item left → tick `Agent review` in the map section for that batch. The final report lists every item
+fixes are one commit per `/git-commit-message`, at most 100 lines of production code. No `decision: fix` item left open → tick `Agent review` in the map section for that batch. The final report lists every item
 by ID with its outcome: fixed, skipped or asked.
 
 ### A plain fix
@@ -100,6 +98,7 @@ A task with a plan, also:
 5. Behaviour the plan does not describe, or a departure from it → append a check to the end of `plan-human.md` `Checks`:
    `- <condition → expected result> (added in development)`. Never edit or remove existing items.
 6. The task folder has `integration.md` → `/integration-test`.
-7. The worktree stays uncommitted: the next step is `/git-commit-message`, then `/review-diff`.
+7. The worktree stays uncommitted: the next step is `/git-commit-message`. A batch then waits for a review by another
+   model, which the developer starts.
 
-_Last modified: 2026-11-30_
+_Last modified: 2026-12-01_

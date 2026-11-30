@@ -17,6 +17,21 @@ Two-axis review, inline by default, each axis in its own pass; cheap subagents g
 tests. Reports stay separate: no merging, no reranking across axes. The review is a file a fixer in another session
 works from; this skill fixes no code.
 
+Asked only for a review prompt → [prompt.md](prompt.md) and stop. The developer starts each review; never start or
+repeat one yourself.
+
+## Another model reviews
+
+The model that wrote the code does not review it. Best: another harness with a model of another vendor. At least:
+another model in the same harness. Before step 1, once the commits of the scope are known:
+
+- The commit authors (`git log --format='%an' <base>..HEAD`) name the harness that wrote each commit, per
+  `docs/agents/harness.md` «Agent identity». Every commit is by the developer or another harness, and nothing says that
+  their model is yours → go on.
+- A commit is by your harness, or there are uncommitted changes → ask the user which model wrote them, unless the
+  request says it. Another model → go on.
+- Your model wrote the code, or this conversation did → stop and offer [prompt.md](prompt.md) for another harness.
+
 ## 1. Pin the fixed point
 
 `<KEY>-N <part>` → a **batch**: the section of `.ai/tasks/<key>-N-*/tickets/00-map.md` for that part (the first section
@@ -39,7 +54,7 @@ Otherwise take the fixed point from the user; if none given, ask.
 2. Task folder `.ai/tasks/<key>-N-*/` (case-insensitive): `plan-human.md`, `plan-agent.md`, `research.md`, `design.md`,
    `tickets/*.md`, and the latest review file of this scope (step 8) — the previous round, if any. `plan-human.md` names an
    `Epic:` → also `.ai/epics/<epic-slug>/design.md`.
-3. The tracker issue `<KEY>-N` via the tracker tools of `docs/agents/issue-tracker.md`: Problem and Goal. Older tasks
+3. The tracker issue `<KEY>-N` via the tracker tools of `docs/agents/issue-tracker.md`: Problem, Goal and Agent research. Older tasks
    carry `## Decisions` and acceptance criteria there: they are part of the spec.
 4. The behaviour spec — the sections for the screens the diff touches.
 
@@ -165,8 +180,8 @@ Inline, from the diff and its callers:
    (`unit` / `one-test` of `docs/agents/stack.md` «Commands»); the full suite runs in CI — read its result on the pull
    request when there is one. A consequence whose failure no check can catch is an `issue` when a test in the existing
    suite can catch it: name the test. A check that needs an addition → `question` by «Additions».
-4. **Review level.** Start from `plan-human.md` «Developer review»: `no` → Agent; `yes` → Focused. Raise to Full when risk
-   is High or the diff reaches past the plan's Boundaries. Focused and Full name the exact `file:line` ranges or
+4. **Review level.** Start from `plan-human.md` «Developer review»: `no` → Agent; `yes` → Focused. No such
+   section → by `Risk`: Low → Agent, Medium or no risk → Focused. Raise to Full when risk is High or the diff reaches past the plan's Boundaries. Focused and Full name the exact `file:line` ranges or
    decisions the developer must read.
 5. **Deviations.** Compare the diff with `plan-human.md` «Result» and «Checks». Each item the diff misses or departs from
    is a deviation.
@@ -180,24 +195,27 @@ The scope's review file is `.ai/tasks/<key>-N-*/reviews/<BB>-<part>-review-NN.md
 otherwise; `NN` is one past the latest round of that scope (`01` for the first). The file is self-contained: a fixer in
 another session reads only it, in English. The hygiene explorer's and the test reviewer's findings fold into Standards,
 each tagged «hygiene» or «test review», labelled by the same harm test as your own. IDs stay stable across rounds:
-`SPEC-n`, `STD-n`, numbering continues from the previous round. `issue` items need no decision; `nitpick`,
-`question` and `suggestion` start at `decision: ?`.
+`SPEC-n`, `STD-n`, numbering continues from the previous round. Every new item starts at `decision: ?`.
 
 ```markdown
 # <KEY>-N review NN
 
+> Reader: invoke the `triage-review` skill before you answer the user or change code.
+> No skill tool → read `~/.agents/skills/triage-review/SKILL.md` and follow it.
+
+Reviewer: <harness> · <model ID from the harness | unknown>
 Task: <tracker link>
 Base: `<base>` · Commits: `<first>..<last>`
 <"No plan-human.md — checked against the tracker issue only." — when there is no plan>
 
-Fixer: fix every open `issue` and every item at `decision: fix`. Tick it `[x]` and add one `fixed:` line saying
+Fixer: fix every item at `decision: fix`. Tick it `[x]` and add one `fixed:` line saying
 what changed. Leave `decision: ?` and `decision: skip` items untouched.
 
 ## Previous round
 - SPEC-1 closed · STD-2 reopened: <why>
 
 ## Spec
-- [ ] **SPEC-3** issue · `path/file.py:42` — <problem>. Harm: <who, what breaks, which state>. Spec: "<quoted
+- [ ] **SPEC-3** issue · decision: ? · `path/file.py:42` — <problem>. Harm: <who, what breaks, which state>. Spec: "<quoted
   line>" → <fix direction>
 - [ ] **SPEC-4** question · decision: ? · `path/file.py:60` — <what is unknown>. Decides: <what changes with the
   answer>. Check: <run or lookup that settles it>
@@ -250,11 +268,11 @@ the one the fixer works from and the developer sets decisions in.
 <level> — <places and what to decide in them>
 ```
 
-The developer answers a `nitpick`, `question` or `suggestion` by setting its `decision` to `fix` or `skip` in the
-English file; work that should happen later is `skip` plus a tracker task. A batch with no open `issue` and no
-`decision: ?` left → tick `Agent review` in the map.
+The developer answers each item through `/triage-review`, which sets its `decision` to `fix` or `skip` in the English
+file; work that should happen later is `skip` plus a tracker task. A batch with no finding → tick `Agent review` in
+the map.
 
 In chat, in the user's language: the file paths, the count per label, the worst `issue` in one sentence, the review
-level, and the next step — the developer sets the decisions, then `/develop` with the review file.
+level, and the next step — `/triage-review` with the review file, in the session that fixes.
 
-_Last modified: 2026-11-30_
+_Last modified: 2026-12-01_

@@ -17,7 +17,9 @@
 - Tracker IDs a skill needs on every call (project, task type, statuses, labels, assignee): <!-- fill: a file of the
   project that lists them, so a skill reads them there and does not query them again | none -->.
 - Blocking uses the tracker's native «blocks» relations.
-- A task description has three sections: Problem, Goal, Links. Scope and the expected result live in `plan-human.md`.
+- A task description has Problem and Goal for the developer and, below a rule, Agent research with Links and History
+  (`/create-task` «Task shape»). Scope and the expected result live in `plan-human.md`.
+- Feature flags: <!-- fill: used | not used -->.
 - Product Value and Work Type (`CONTRIBUTING.md` «Three axes») live in <!-- fill: label groups `Product Value` and
   `Work Type` | custom fields | the Problem section, when the tracker has neither -->.
 
@@ -33,6 +35,8 @@ An epic's working files live in `.ai/epics/<epic-slug>/`: `research.md`, `design
 their order) and `tasks/` — a symlink per started task to its folder in `.ai/tasks/` or `.ai/done/`. A task
 gets its folder when its work starts, so `.ai/tasks/` holds only the work in progress. A finished epic moves to
 `.ai/done/epics/`.
+
+`.ai/drafts/` holds task drafts until the task is created. `.ai/reviews/` holds reviews of work without a task.
 
 The local files are the working copy: skills read and edit only them.
 

@@ -42,7 +42,7 @@ ln -s ../../../tasks/<key>-<N>-<slug> .ai/epics/<epic-slug>/tasks/<key>-<N>-<slu
 
 ## Sources
 
-- The tracker issue `<KEY>-N` via the tracker tools of `docs/agents/issue-tracker.md`: Problem and Goal.
+- The tracker issue `<KEY>-N` via the tracker tools of `docs/agents/issue-tracker.md`: Problem, Goal and Agent research.
 - `research.md` and `design.md` of the task folder, when present: the plan builds on their findings and decisions,
   each fact stays in its own document.
 - A task of an epic: the epic's `design.md` and its row in `roadmap.md` — the design sections this task implements and
@@ -128,6 +128,7 @@ concurrency never closes as «does not arise» while that case can still happen.
 
 Task: <tracker link>
 Version: <N>
+Risk: <Low|Medium|High> — <reason, one sentence, by `CONTRIBUTING.md` «Three axes»>
 
 ## Result
 
@@ -201,7 +202,7 @@ Checkpoints: <point in the work → what the developer does>
 Delivery: <commits on the branch (~N lines) | tickets (~N lines)>
 ```
 
-- **Boundaries** is the task's scope; the tracker task holds only Problem, Goal and Links. `Result` and `Checks` are
+- **Boundaries** is the task's scope; the tracker task holds Problem, Goal and Agent research. `Result` and `Checks` are
   what review compares the diff with.
 - **Checks** are the only place tests are decided: one line per consequence the change can break. A test line names
   observable behaviour, never a query count or a private helper (`~/.agents/skills/test-writer/rules.md` «Test
@@ -222,6 +223,7 @@ Delivery: <commits on the branch (~N lines) | tickets (~N lines)>
   all edits exceed ~100 (`docs/agents/stack.md` «Line count»), else commits.
 - **Epic** — only for a task whose folder is linked into an epic; `/close-merge-request` reads it to move the
   link along with the folder.
+- **Risk** (both sizes): the agent can raise it, only the developer lowers it.
 - **Version** starts at 1 and rises with each approval after the first.
 
 ## plan-agent.md
@@ -314,9 +316,10 @@ with the user stays in the user's language.
    each removal; a question only the developer can answer → ask the user. Done when a run reports no open question, each
    removable item is removed with proof or kept, and each question of every run is closed.
 6. Hand over the file paths written, each removal with its proof, each question closed as «does not arise», and the next
-   skill: `Delivery: tickets` → `/to-tickets`, commits → `/develop`.
+   skill: `Delivery: tickets` → `/to-tickets`, commits → `/develop`. End the turn here, for a small plan too: an
+   approval of the plan does not start development, the developer does.
 
 A plan changed after approval: ask the user with the changed lines before editing `plan-human.md`, raise `Version`, copy
 the new version to the tracker.
 
-_Last modified: 2026-11-30_
+_Last modified: 2026-12-01_

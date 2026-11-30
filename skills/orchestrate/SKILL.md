@@ -61,13 +61,14 @@ agent identity (see `commit.md`), so the developer's commits and the agent's sta
 ## After the batch
 
 Nothing is pushed. Once the section's `Agent review` gate is ticked, `/merge-request` pushes the branch and opens
-the pull request with the review level and the consequences; the other gates are worked on it. The developer's review comments on it go through the same skill.
+the pull request; the other gates are worked on it. The developer's review comments on it go through the same skill.
 
 ## Output
 
 After each ticket — `tdd-develop` «Output».
 
 At the batch end: the commits in order, each with its departures, the manual checks of `no tests` tickets, then the
-section's gates in order — the first one is `/review-diff <KEY>-N <part>` in a new session.
+section's gates in order — the first one is the review by another model: give the developer the block of
+`~/.agents/skills/review-diff/prompt.md`, they start it.
 
-_Last modified: 2026-11-11_
+_Last modified: 2026-12-01_

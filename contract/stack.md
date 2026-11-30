@@ -22,7 +22,10 @@ directories. A few lines; the code rules hold the details. -->
 | `one-test` | <!-- fill: with `{file}` and `{test}` placeholders --> | one test or one file |
 | `migrate` | <!-- fill, or «none» --> | creates the schema migration after a model change |
 
-<!-- fill: anything a command needs before it runs (services, env vars), one line each. -->
+<!-- fill: anything a command needs before it runs (services, env vars, how they load), one line each. -->
+
+Load the project's variables before a command that needs them: they say which database the tests use. A variable is
+still missing → stop and tell the user. Never take a value from an example file and never use another database.
 
 ## Line count
 

@@ -49,6 +49,15 @@ Each axis is independent: Work Type implies neither value nor risk.
   impact, blast radius (components and users reached), complexity, change size. A one-line auth condition is `High`.
   Risk is preliminary and rises when new dependencies or consequences surface.
 
+Every plan states the risk, a small or a documentation plan included, and the pull request shows it. It tells the
+developer how much to look at before the merge, besides the plan's manual checks:
+
+- `Low` — nothing beyond a green pipeline (no pipeline → a green `check`); the agent has read the whole diff.
+- `Medium` — skim the diff; check locally or on production by choice.
+- `High` — read every file, check locally and on production.
+
+The agent can raise the risk, only the developer lowers it. The developer merges.
+
 | Example | Product Value | Work Type | Risk |
 | --- | --- | --- | --- |
 | Add a payment provider | Core | Feature | High |
@@ -100,20 +109,21 @@ The developer reads one short `plan-human.md` and approves it before code: class
 boundaries, checks, stop conditions and whether the developer reviews the change. Workflow 3 adds the order of the parts
 and the checkpoints where the developer takes part, and the plan is as long as its parts need. Checks are approved
 there, once; development returns to the developer only on a deviation from the plan. Review compares the diff with
-the plan's result and checks, and a departure goes to the pull request as a deviation. The tracker task holds only
-Problem, Goal and Links, plus its status and labels.
+the plan's result and checks, and a departure goes to the pull request as a deviation. The tracker task holds Problem and
+Goal for the developer, Agent research below them, and its status and labels.
 
 ## Feature workflow
 
 A feature is a task in the tracker (`docs/agents/issue-tracker.md`). Its working files live in `.ai/tasks/{{key}}-N-<slug>/`.
 
-1. `/create-task` — the task in the tracker: Problem, Goal, Links.
+1. `/create-task` — the task in the tracker: Problem, Goal, Agent research. Created after the developer approves the
+   draft.
 2. `/create-plan` — classification and route («Classify a task before code»). Workflow 2 →
    `/research` first; workflow 3 → `/research`, then `/create-design` («Research and design»).
    Then the human plan `plan-human.md` and the agent plan `plan-agent.md`. An epic: research and design for the whole
    initiative, then `/to-tasks` writes the roadmap, creates the epic and its tasks, and each task comes back to
-   this step with the epic's design as its input. `Delivery: commits` → `/develop`;
-   `Delivery: tickets` → step 3.
+   this step with the epic's design as its input. The agent stops after the plan; the developer
+   starts the next step: `Delivery: commits` → `/develop`, `Delivery: tickets` → step 3.
 3. `/to-tickets` — tickets and their map `tickets/00-map.md`: one ticket is one commit of at most 100 lines of
    production code. Each line of the plan's `Checks` lands in one ticket and sets its mode. A section of the map is a
    batch: a part's development tickets, its E2E ticket and its gates — agent review always, developer review when the
@@ -126,11 +136,12 @@ A feature is a task in the tracker (`docs/agents/issue-tracker.md`). Its working
    in the map. The batch lives on its branch (see «Branches and pull requests»); nothing is pushed. One ticket alone:
    `/tdd-develop {{KEY}}-N <ID>` or `/develop` with the ticket path — left uncommitted for the developer's
    `git diff`.
-5. `/review-diff {{KEY}}-N <part>` (or with a fixed point when there is no map) in a new session, another model
-   welcome — the review file in `.ai/tasks/{{key}}-N-<slug>/reviews/`, see «Code review». The developer sets the
-   decisions, `/develop` with the review file fixes them and ticks `Agent review`.
-6. `/merge-request` — pushes the branch and opens the pull request: risk, review level, deviations,
-   consequences → checks → results, the plan.
+5. The review by another model than the author, started by the developer: the agent gives a ready prompt, the
+   developer pastes it into another harness. `/review-diff {{KEY}}-N <part>` (or with a fixed point when there is no
+   map) writes the review file in `.ai/tasks/{{key}}-N-<slug>/reviews/`, see «Code review». `/triage-review` shows the
+   findings, the developer decides, `/develop` with the review file fixes them and ticks `Agent review`.
+6. `/merge-request` — pushes the branch and opens the pull request: what was done and why, risk, what to do before and
+   after the merge, what to check; the agent's notes and the plan are collapsed at the end.
 7. The developer's review on the pull request, when the plan's `Developer review` is `yes` — comments on lines of the
    diff; `/merge-request` works the chosen threads, commits the round as one commit, pushes and replies in each
    thread. The developer resolves threads and ticks the gate.
@@ -156,12 +167,13 @@ The agent review (`/review-diff`) writes one English file per round for the fixe
 when the task language is not English, a short `review-NN.<lang>.md` beside it for the developer. Each finding has a
 stable ID (`SPEC-n` for the plan and the task, `STD-n` for the code rules) and one label:
 
-- `issue` — names the harm: who is hit, what breaks, in which state production can reach; always fixed;
+- `issue` — names the harm: who is hit, what breaks, in which state production can reach;
 - `nitpick` — naming, style, a rule breach with no harm; at most 3 per review;
 - `question` — only the developer can settle it; the finding names what the answer decides and how to check it;
 - `suggestion` — an optional alternative.
 
-The developer sets `decision: fix` or `decision: skip` on every item but an `issue`, in the English file. Work for
+`/triage-review` checks each finding, shows the developer what to decide, what it will fix and what it will leave,
+and writes `decision: fix` or `decision: skip` on every item in the English file. No code changes before that. Work for
 later is `skip` plus a tracker task.
 
 The file also sets the review level — Agent (no developer review), Focused (the named `file:line` ranges) or Full —

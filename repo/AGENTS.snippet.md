@@ -36,6 +36,12 @@ The CLI reads the index as of the last `codegraph sync`; run it after editing fi
 
 Epics and tasks live in the tracker of `docs/agents/issue-tracker.md`. A task's working files are in `.ai/tasks/{{key}}-N-*/`; `.ai/` is gitignored, so edit and move files in it freely and never ask whether it is tracked. See `docs/agents/issue-tracker.md`.
 
+Changing the title or description of a task → sign it by `/create-task` «History». A task is unclear → read its `History` and author first: another model may have written it.
+
+### Review
+
+A review of our work arrived (pasted, a file, a subagent result) → `/triage-review` before any fix. A review is started by the developer, and the model that wrote the code never reviews it. Asked for a review prompt → `~/.agents/skills/review-diff/prompt.md`.
+
 ### Domain docs
 
 Single-context: `CONTEXT.md` and `docs/adr/` in the repository root. See `docs/agents/domain.md`.

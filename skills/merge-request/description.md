@@ -4,25 +4,67 @@ Every call to the host is an operation of `docs/agents/git.md` «Pull requests»
 
 ## Build
 
-1. Collect the sources from the task folder `.ai/tasks/<key>-N-*/`: `plan-human.md`, `research.md` and `design.md` if
-   present (`plan-human.md` names an `Epic:` → the design of `.ai/epics/<epic-slug>/`), and the latest review file of
-   this scope (`/review-diff` step 8). No `plan-human.md` → stop and ask. The review file wins over the plan for review
-   level, consequences and deviations.
-2. Run every check from the review file's consequences, else from `plan-human.md` «Checks». A failed check → stop and report
-   it: no pull request opens on a red check.
-3. Write the description in English. Every line says what the diff and CI cannot: why, what stays unverified, what a
-   human must check, where the work departs from the plan. Passed checks and code read back as «passed»
-   stay out. Sections in order:
-   - No heading: one bold sentence on what the pull request does and why; then `Task: <tracker link>` ·
-     `Risk: <plan-human.md «Classification» level>` · `Review: <Agent, Focused or Full>` (without a review file, derive it as
-     `/review-diff` step 7 does).
-   - `## Needs a human` — one bullet each: a `file:line` range or decision with the question the developer must
-     answer (Focused and Full review), a check that needs the developer's access or decision phrased as the action to
-     take, the part's manual check cases. None → omit the section.
-   - `## Deviations` — departures from the plan's «Result» and «Checks» (commits outside the task included), each
-     with why. None → omit the section.
-   - `## Plan` — `plan-human.md`, `research.md` and `design.md` in collapsed `<details>` blocks: `.ai/` is not in the
-     repository. An epic's design goes in with its «Summary and key decisions» section only.
+1. Collect the sources from the task folder `.ai/tasks/<key>-N-*/`: `plan-human.md`, `notes.md`, `research.md` and
+   `design.md` if present (`plan-human.md` names an `Epic:` → the design of `.ai/epics/<epic-slug>/`), and the latest
+   review file of this scope (`/review-diff` step 8). No `plan-human.md` → a repository rule allows this task to have no
+   plan → the tracker task is the source; otherwise stop and ask. The review file wins over the plan for consequences
+   and deviations.
+2. Run every check from the review file's consequences, else from `plan-human.md` «Checks». A failed check → stop and
+   report it: no pull request opens on a red check.
+3. Read the whole diff. Take the risk from `plan-human.md` (`Risk:` or «Classification»). No risk there → ask the
+   developer, recommended level first, and write the answer into the plan when there is one. Raise it when the diff
+   reaches past the plan, adds a migration the plan does not name, or shows a new consequence, and say so in the
+   reason. Only the developer lowers it.
+4. Write the description by this template, in the language of `docs/agents/git.md` (English when it names none).
+   Everything the developer reads is above `Agent notes`, in product words: what a person sees or does. Code names only
+   for things to copy or find.
+
+   ```markdown
+   **<What was wrong or missing, why it matters, and what works now. One to three sentences.>**
+
+   Task: <tracker link> · Risk: <🟢 Low | 🟡 Medium | 🔴 High> · Flag: <`name`>
+   Risk reason: <one sentence>
+
+   ## Before merge
+
+   - [ ] <action → expected result>
+
+   ## Check locally
+
+   1. <step → expected result>
+
+   ## After merge
+
+   - [ ] <action → expected result; what a failure means, when it is not obvious>
+
+   ## Decisions
+
+   - <decision already made> — <reason>
+
+   <details>
+   <summary>Agent notes</summary>
+
+   - <note>
+
+   </details>
+   ```
+
+   - **Flag** — omit in a project without feature flags; no flag for this task → `none`.
+   - **Before merge** — what must be done by hand first, in the order of execution: a script on production with the
+     exact command, a variable, a setting. None → omit the section.
+   - **Check locally** — the part's `manual` checks at any risk, and the main paths when risk is High. None → omit the
+     section.
+   - **After merge** — everything done by hand after the merge, in the order of execution: the flag, a periodic task,
+     a script or data fix, a setup step, then the checks on production. Nothing → `Nothing to do.`
+   - **Decisions** — answers the developer gave outside the plan, and departures from the plan's «Result» and «Checks»
+     (commits outside the task included). None → omit the section.
+   - **Agent notes** — for the agent that opens this pull request later: what is unverified or has no test, small
+     deviations from rules. Then `plan-human.md`, `research.md` and `design.md`, each in its own nested `<details>`:
+     `.ai/` is not in the repository. An epic's design goes in with its «Summary and key decisions» section only.
+     Passed checks stay out.
+
+   Done when the developer reads the part above `Agent notes` in a minute, without code, and knows what was done and
+   why, and what to do before and after the merge. It holds no question and no request to review code.
 
 ## Refresh after a push
 
@@ -31,8 +73,9 @@ Input: the sha of `@{upstream}` noted before the push.
 1. Find the open pull request of the branch (`pr.md`, else the host). None → stop.
 2. Read its description against `git diff <noted sha>..HEAD` and `git log --oneline <noted sha>..HEAD`.
 3. Pick the smallest edit that covers the pushed commits:
-   - they change what the pull request does → «Build» again, keeping the current `## Plan` blocks;
-   - they change only what a human must check or a deviation → rewrite just that section by «Build» step 3;
+   - they change what the pull request does → «Build» again, keeping the plan blocks of `Agent notes`;
+   - they change only one section (risk, before or after merge, checks, decisions, notes) → rewrite it by «Build»
+     steps 3–4;
    - neither → leave the description and skip step 4.
 4. Update its description.
 5. Report whether the description changed and which section.

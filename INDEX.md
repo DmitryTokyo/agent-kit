@@ -31,6 +31,7 @@ installed.
 | `create-task` | files a task in the tracker | `harness`, `issue-tracker`, `product` |
 | `edit-docs` | light path for editing skills, rules and docs: task folder, short plan, one commit | `harness`, `git`, `issue-tracker` |
 | `review-diff` | reviews a diff on two axes: the project's rules and the task's plan; a fix that needs an addition waits for your yes | most of them |
+| `triage-review` | checks each finding of a finished review, shows what to decide, fix and leave; changes no code before your answer | `harness`, `issue-tracker` |
 
 ## Sets that work together
 
@@ -38,13 +39,13 @@ One skill writes files the next one reads: take a set whole.
 
 | Set | Skills | Flow |
 | --- | --- | --- |
-| Ticket chain | `create-plan`, `to-tickets`, `orchestrate`, `tdd-develop`, `develop`, `test-writer`, `integration-test`, `review-diff` | plan → tickets → one commit per ticket, test first → the task's integration test → review |
+| Ticket chain | `create-plan`, `to-tickets`, `orchestrate`, `tdd-develop`, `develop`, `test-writer`, `integration-test`, `review-diff`, `triage-review` | plan → tickets → one commit per ticket, test first → the task's integration test → review by another model → your decisions |
 | Workflow 3: research and design | `research`, `brainstorm`, `create-design`, `to-tasks`, `create-plan` | requirements → design approved by you → epic cut into tasks → plan |
 | Pull request cycle | `merge-request`, `close-merge-request` | push and open the PR, answer review threads → after the merge, close the task |
 | Business questions | `business-questions`, `create-task` | questions to the business kept as themes in the tracker |
 
 The full chain, top to bottom: `create-task` → `create-plan` (→ `research` → `create-design` → `to-tasks` for large
-tasks) → `to-tickets` → `orchestrate` → `review-diff` → `merge-request` → `close-merge-request`.
+tasks) → `to-tickets` → `orchestrate` → `review-diff` → `triage-review` → `merge-request` → `close-merge-request`.
 
 ## Install skills (once per machine)
 
@@ -97,6 +98,20 @@ A repository edit good for every project goes back to the kit: change `skills/<n
 ## Releases
 
 Newest first.
+
+### Unreleased — task and pull request for a person first, review triage, risk in every plan
+Fresh rules, on trial since 2026-12-01: not proven on real tasks yet.
+- **Task:** `create-task` writes Problem and Goal for the developer and Agent research with History below them, and
+  creates the task only after the developer approves the draft.
+- **Plan:** every plan states the risk. `create-plan` stops after the plan; the developer starts development.
+- **New skill:** `triage-review`. Every finding, an `issue` too, waits for `decision: fix` or `decision: skip`.
+- **Review:** the model that wrote the code never reviews it. `review-diff/prompt.md` is a ready prompt for another
+  harness. The developer starts each review.
+- **Pull request:** what and why, risk, before merge, check locally, after merge, decisions; agent notes collapsed.
+- **Contract:** `stack.md` (load the variables, missing → stop), `issue-tracker.md` (task sections, feature flags,
+  `.ai/drafts/`, `.ai/reviews/`), `repo/CONTRIBUTING.md`, `repo/AGENTS.snippet.md`.
+- **To update a project:** link `triage-review` («Install skills»), carry the contract changes, and change
+  `docs/agents/skills/*` that restate the old task shape or review rules.
 
 ### v0.0.8 — `develop` and `tdd-develop` load again: their frontmatter parses
 - **Fixed:** both descriptions hold a colon inside an unquoted YAML scalar (`Delivery: commits`, `Mode: no tests`,

@@ -34,6 +34,7 @@ Write a short `plan-human.md` in the folder, in the format of `/create-plan` («
 
 Task: <tracker link>
 Version: 1
+Risk: <Low|Medium|High> — <reason, one sentence, by `CONTRIBUTING.md` «Three axes»>
 
 ## Route
 
@@ -72,4 +73,4 @@ Show `git diff --stat`, then commit through `/git-commit-message`. The first pus
 
 Done when: the commit exists.
 
-_Last modified: 2026-11-26_
+_Last modified: 2026-12-01_
