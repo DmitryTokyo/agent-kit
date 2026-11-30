@@ -105,6 +105,13 @@ considers and sets aside as outside it goes to «Declined to judge» with the re
   answer decides and how to check it.
 - `suggestion` — "I would write it this way": optional, skipped unless the developer picks it.
 
+**Additions.** An addition is what `~/.agents/skills/create-plan/SKILL.md` «Beyond the minimum» says. The fix of a
+finding needs a new addition → the finding is a `question`, whatever its harm: name the harm, the simpler fix and what
+the addition brings. A `skip` leaves the harm in «Consequences» as unchecked. An addition in the diff that neither the
+approved `plan-human.md` nor `design.md` names, and the standard means do the same, with proof of each case it covers →
+`issue`: its harm is the needless code, its fix is the removal, even when `plan-agent.md` or a ticket asks for it. No
+proof → `question`. An approved addition is no finding.
+
 **Reachable states.** A finding that holds only in one combination of feature flags or settings: read each one's
 production value where the repository rules say how (`docs/agents/skills/review-diff.md`). The combination never
 occurs on production → no finding. It occurs, or no source says → the finding stands; quote the production value or
@@ -113,7 +120,7 @@ say that none was found.
 When the user picked one reviewer per axis, spawn a reviewer (`harness.md` «Roles») per axis instead, both in one
 message. Each prompt carries the diff command, commit list, untracked files, and that axis's text below; Spec adds the
 spec file paths and the tracker issue text, Standards adds the standards file paths and the smell baseline pasted in
-full. Both prompts also carry:
+full. Both prompts also carry «Labels», «Additions», the text of «Beyond the minimum» it names, and:
 
 > You are read-only: change no file and spawn nothing. End with «Declined to judge»: what you considered and set aside
 > as outside this axis, one line each with the reason.
@@ -126,6 +133,8 @@ full. Both prompts also carry:
 > decision, contract or boundary of `design.md`; (e) defects: a reachable input or state that crashes or gives a
 > wrong result, with that input or state. Label each by «Labels»: a departure someone must decide on, or intent you
 > cannot tell, is a `question` with the options. Quote the spec line for each.
+>
+> Also report (f) each addition the standard means can replace, labelled by «Additions».
 >
 > Before (b), trace the sibling implementations of the same path (other integrations, adapters, channels): the new
 > one behaving as they already do is no scope creep.
@@ -154,7 +163,8 @@ Inline, from the diff and its callers:
 3. **Checks.** Per consequence, the check that can catch its failure: a unit test for isolated logic, `e2e` when
    components must work together, a static or artifact check for docs and config. Run the affected-scope tests
    (`unit` / `one-test` of `docs/agents/stack.md` «Commands»); the full suite runs in CI — read its result on the pull
-   request when there is one. A consequence whose failure no check can catch is an `issue`: name the missing test.
+   request when there is one. A consequence whose failure no check can catch is an `issue` when a test in the existing
+   suite can catch it: name the test. A check that needs an addition → `question` by «Additions».
 4. **Review level.** Start from `plan-human.md` «Developer review»: `no` → Agent; `yes` → Focused. Raise to Full when risk
    is High or the diff reaches past the plan's Boundaries. Focused and Full name the exact `file:line` ranges or
    decisions the developer must read.
@@ -247,4 +257,4 @@ English file; work that should happen later is `skip` plus a tracker task. A bat
 In chat, in the user's language: the file paths, the count per label, the worst `issue` in one sentence, the review
 level, and the next step — the developer sets the decisions, then `/develop` with the review file.
 
-_Last modified: 2026-11-26_
+_Last modified: 2026-11-30_

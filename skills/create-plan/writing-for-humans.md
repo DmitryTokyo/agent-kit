@@ -18,7 +18,8 @@ test: new`. A behaviour that stays as it is gets a check only when the change sh
 
 A code name is a label beside its meaning: "`pickup_point_id` — the field the order already stores".
 
-Domain words come from `CONTEXT.md`. Rejected alternatives stay out of the plan; they belong in `research.md`.
+Domain words come from `CONTEXT.md`. Rejected alternatives belong in `research.md`. The one exception is the
+simpler way in «Beyond the minimum»: the developer judges the addition against it.
 
 ## Example
 
@@ -33,6 +34,6 @@ Each item passes when:
 - before → after is stated (`Result`), or condition → expected result and how it is checked (`Checks`);
 - it fits in two sentences;
 - its fact appears in no other section;
-- it names no rejected alternative.
+- it names no rejected alternative, except in «Beyond the minimum».
 
 Done when every item passes.

@@ -90,6 +90,29 @@ Pick the size after classifying:
 Both sizes: a branch, fallback or check covers a case from the tracker issue or from real data read this session.
 Every other case the agent thinks of is one line in «Not doing» (small) or «Untouched» (full), never code.
 
+### Beyond the minimum
+
+The minimum is the standard means of the framework and the tools in use, the existing test suite included. Each
+**addition** to it needs the developer's yes:
+
+- a custom script or command;
+- a check outside the existing test suite and linters;
+- a supporting mechanism that `Result` does not name: temporary files, a cache, a lock, a retry;
+- a setting or an abstraction for the future.
+
+Take the simplest way that satisfies every requirement, `Result`, `Checks` and failure case. List each addition that
+remains in «Beyond the minimum» of `plan-human.md`, in both sizes. An addition approved in `design.md` needs no second
+approval. No additions → omit the section.
+
+**Simplify the means, answer every question.** A removal is valid only with proof for each requirement, `Result` line,
+check and failure case that the item serves: what covers it after the removal (a `file:line`, a framework feature, a
+test). No proof → the item stays and the developer decides.
+
+A question closes in one of three ways: an answer with its source, the developer's decision, or «does not arise»
+with the proof of the removal. The `(agent's call)` of `/create-design` is an answer only when no option changes what
+an actor sees, what is stored or how a failure ends. A question about behaviour, data, failure, security or
+concurrency never closes as «does not arise» while that case can still happen. «Simpler» is not an answer.
+
 ### Small plan
 
 ```markdown
@@ -105,6 +128,10 @@ Version: <N>
 ## Checks
 
 - <condition → expected result> · <test: new | extend existing | none — why>
+
+## Beyond the minimum
+
+- <addition> — problem now: <what fails today>; simpler way: <option, why it is not enough>; without it: <consequence>
 
 ## Not doing
 
@@ -145,6 +172,10 @@ and design.md; a task of an epic — the epic's design.md>
 ## Checks
 
 - <condition → expected result> · <test: new | extend existing | e2e | manual | none — why>
+
+## Beyond the minimum
+
+- <addition> — problem now: <what fails today>; simpler way: <option, why it is not enough>; without it: <consequence>
 
 ## Order
 
@@ -266,15 +297,18 @@ with the user stays in the user's language.
    copies»). The tracker task stays as it is. Small plan: go to step 6.
 4. Write `plan-agent.md`, then check it against «What stays out of plan-agent.md» and cut what is found. Write
    `integration.md` when the change calls for it; `plan-agent.md` never names it.
-5. **Builder check** — an explorer (`docs/agents/harness.md` «Roles») reads only `plan-human.md` and `plan-agent.md` (workflow 3:
-   and `design.md`) and reports
-   which files it would open, what it would change, which tests it would write, and every question the two files leave
-   open. A question the sources settle → fix `plan-agent.md` and run the check again; a question only the developer can
-   answer → ask the user. Done when a run reports no open question.
-6. Hand over the file paths written and the next skill: `Delivery: tickets` → `/to-tickets`, commits →
-   `/develop`.
+5. **Builder check** — an explorer (`docs/agents/harness.md` «Roles») reads only `plan-human.md` and `plan-agent.md`
+   (workflow 3: and `design.md`) and reports which files it would open, what it would change, which tests it would
+   write, every question the two files leave open, and **what can be removed** while `Result` and `Checks` still hold.
+   Judge each item by «Simplify the means, answer every question» («Beyond the minimum»); ask the user first when the
+   approved plan names it. An answer that needs a new addition («Beyond the minimum») → ask the user and, after the yes,
+   put it in `plan-human.md`. A question the sources settle → fix `plan-agent.md` and run the check again, also after
+   each removal; a question only the developer can answer → ask the user. Done when a run reports no open question, each
+   removable item is removed with proof or kept, and each question of every run is closed.
+6. Hand over the file paths written, each removal with its proof, each question closed as «does not arise», and the next
+   skill: `Delivery: tickets` → `/to-tickets`, commits → `/develop`.
 
 A plan changed after approval: ask the user with the changed lines before editing `plan-human.md`, raise `Version`, copy
 the new version to the tracker.
 
-_Last modified: 2026-11-26_
+_Last modified: 2026-11-30_

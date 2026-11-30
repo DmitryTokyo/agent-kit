@@ -31,22 +31,32 @@ names the checks.
 1. **Approaches.** From research, come up with the real ways to build it and drop the ones the existing system or
    the requirements rule out. Ask the user (`docs/agents/harness.md` «Actions») in a message of its own: the two or
    three that remain, each concrete enough to picture in this codebase, with its trade-offs, and your pick with the
-   reason. One sensible way only → say so and why the others don't fit. Done when the developer picked one.
+   reason. Mark the simplest one that meets every requirement; a pick that is not it names the reason. One
+   sensible way only → say so and why the others don't fit. Done when the developer picked one.
 2. **Draft** `design.md` in the format below, from research and the chosen approach. Every decision a builder would
-   otherwise guess is in it, or listed in «Open questions».
+   otherwise guess is in it, or listed in «Open questions». Write the problem to solve; name a tool only when the
+   standard means do not solve it. List each addition, as `~/.agents/skills/create-plan/SKILL.md` «Beyond the minimum»
+   defines it, in the section of that name.
 3. **Grill the draft.** Invoke `/grill-one` (`docs/agents/harness.md` «Actions») with the draft and
    `research.md` as its subject: the concrete decisions — what happens to the old behaviour, which modules are reused,
    where new code plugs in, which of two conflicting sources wins. Its agreed text updates the draft. Done when
    grill-one ends with no gaps.
 4. **Diagrams.** Add the to-be diagrams the decisions need, per [diagrams.md](diagrams.md).
 5. **Builder check.** An explorer (`docs/agents/harness.md` «Roles») reads only `design.md` and `research.md` and
-   reports how it would plan the work, and every question the two files leave open. Sort the questions:
+   reports how it would plan the work, every question the two files leave open, and **what can be removed** while the
+   requirements still hold. Judge each item by «Simplify the means, answer every question» of `create-plan` «Beyond the
+   minimum»; ask the user first when the developer chose it. Run the check again after a removal. Sort the questions
+   that remain:
+   - the answer needs a new addition → ask the user; it goes into «Beyond the minimum» after the yes;
    - answered by the conversation or the code → put the answer in the document;
-   - minor, a builder settles it without changing the result → settle it, mark it `(agent's call)`;
+   - minor, no option changes what an actor sees, what is stored or how a failure ends → settle it, mark it
+     `(agent's call)`;
    - only the developer answers it, and the answer changes the result → ask the user, all of them in one message,
      most important first.
-   Done when a run reports no question of the third kind.
-6. **Approve.** Ask the user with the summary section in full, the list of `(agent's call)` decisions and the path.
+   Done when a run reports no question for the developer, each removable item
+   is removed with proof or kept, and each question of every run is closed.
+6. **Approve.** Ask the user with the summary and «Beyond the minimum» sections in full, the list of `(agent's call)`
+   decisions, each removal with its proof, each question closed as «does not arise», and the path.
    Iterate until the developer approves. A significant open question that blocks the plan → back to
    `/research` or the conversation, not into the plan.
 7. Copy the document to the tracker (`docs/agents/issue-tracker.md` «Document copies»).
@@ -98,6 +108,10 @@ Version: <N>
 - Limit: <a load, size or time the design holds up to>
 - Open questions: <question> — <who answers it, before which stage>
 
+## Beyond the minimum
+
+- <addition> — problem now: <what fails today>; simpler way: <option, why it is not enough>; without it: <consequence>
+
 ## Technical grounds
 
 - <research.md finding, `file:line`, ADR or doc the decision rests on>
@@ -112,4 +126,4 @@ Version: <N>
 English; UI texts verbatim; wrap at 120 characters, code blocks, tables and URLs unbroken. The chat with the user
 stays in the user's language.
 
-_Last modified: 2026-11-08_
+_Last modified: 2026-11-30_
