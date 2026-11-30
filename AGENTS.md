@@ -12,6 +12,12 @@ markers: «How it works» below.
 `INDEX.md` is the guide: which skills to take for which project, which work alone, which go as a set. A commit that
 adds, removes or changes a skill updates it in the same commit.
 
+## Commit and push
+
+This is a personal repository, not a production system. When the change is ready, commit it to `main` and push it at
+once. Do not ask first. Do not create a task, a branch or a pull request. Stage only the files of your change. If the
+push is rejected, stop and tell the user: never force a push.
+
 ## How it works
 
 The skills know nothing about a project. They read every fact — paths, commands, tracker, rules — from the project's
