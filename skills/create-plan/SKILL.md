@@ -104,6 +104,14 @@ Take the simplest way that satisfies every requirement, `Result`, `Checks` and f
 remains in «Beyond the minimum» of `plan-human.md`, in both sizes. An addition approved in `design.md` needs no second
 approval. No additions → omit the section.
 
+**Empty repository** — it has no merged code to build on:
+
+- The first task is the thinnest working path from the input to the result.
+- A test run, a linter and a type check are the minimum when they are standard for the stack.
+- A layer, an interface, a library or a folder that the code of this task does not need is an addition.
+- A pattern seen in one place is not yet a rule of the repository: the next task may take a simpler way.
+- Every question about behaviour, data, failure and security closes as usual.
+
 **Simplify the means, answer every question.** A removal is valid only with proof for each requirement, `Result` line,
 check and failure case that the item serves: what covers it after the removal (a `file:line`, a framework feature, a
 test). No proof → the item stays and the developer decides.
