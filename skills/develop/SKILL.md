@@ -21,13 +21,16 @@ Then pick the input. Every input but a plain fix works on the task branch: get o
 
 ### A task with a plan
 
-The task folder `.ai/tasks/<key>-N-*/` with the approved `plan.md` and its `agent.md`. Either missing → stop: say
-which, the task key and title, and point to `/create-plan`. `plan.md` says `Delivery: tickets` and the folder has
+The task folder `.ai/tasks/<key>-N-*/` with the approved `plan.md`. A plan with `## Not doing` and no `## Route` is a
+small plan: it has no `agent.md`. A full plan also needs `agent.md`. A required file is missing → stop: say which, the
+task key and title, and point to `/create-plan`. `plan.md` says `Delivery: tickets` and the folder has
 no `tickets/` → stop and suggest `/to-tickets`.
 
-- Work inside the plan's `Boundaries`. A finding from its `Stop conditions` → stop, show it and return the task to
+- Full plan: work inside its `Boundaries`. A finding from its `Stop conditions` → stop, show it and return the task to
   route selection.
-- `agent.md` «What to fix» is the edit list; its «Tests» say where each test goes.
+- Full plan: `agent.md` «What to fix» is the edit list; its «Tests» say where each test goes.
+- Small plan: `Result` is the edit list and `Checks` give the tests. Do no work listed in `Not doing`. The change
+  outgrows the small plan limits of `/create-plan` → stop and return the task to route selection.
 - Tests are the plan's `Checks`: `new` / `extend existing` lines → through `/test-writer`; `e2e`, `manual`
   and `none` lines get no unit test. A test the checks do not name, or a check you cannot test as written, is a
   deviation: ask the user before acting on it.
@@ -97,4 +100,4 @@ A task with a plan, also:
 6. The task folder has `integration.md` → `/integration-test`.
 7. The worktree stays uncommitted: the next step is `/git-commit-message`, then `/review-diff`.
 
-_Last modified: 2026-11-26_
+_Last modified: 2026-11-30_
