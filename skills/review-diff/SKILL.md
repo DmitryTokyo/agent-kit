@@ -52,7 +52,7 @@ No `plan.md` → the spec is the tracker issue alone; say so in the review. Wher
 - `docs/agents/hygiene.md`
 - `~/.agents/skills/test-writer/rules.md` and `docs/agents/testing.md` — for changed test files
 
-Plus the smell baseline below. Repo rules override it; each smell is a judgement call, labelled "possible <smell>".
+Plus the smell baseline below. Repo rules override it; each smell is at most a `nitpick`, labelled "possible <smell>".
 
 - **Mysterious Name**: name doesn't reveal what it does or holds → rename.
 - **Duplicated Code**: same logic shape in several hunks/files → extract, call from both.
@@ -93,6 +93,21 @@ In one message, in the background:
 Then review inline, Spec axis first, then Standards, each in its own pass with the axis text below. Whatever an axis
 considers and sets aside as outside it goes to «Declined to judge» with the reason: nothing is dropped silently.
 
+**Labels.** Every finding carries one label, the hygiene and test findings included:
+
+- `issue` — names the **harm**: who is hit, what breaks, in which state production can reach. A defect, lost or
+  corrupted data, a broken requirement, contract or boundary, an unneeded test, an uncovered case, a rule breach that
+  causes harm. No harm named → at most `nitpick`.
+- `nitpick` — naming, style, a rule breach with no harm. At most 3 per review, the cheapest to skip dropped first.
+- `question` — the code, the task folder and production cannot settle it: the developer answers. Name what the
+  answer decides and how to check it.
+- `suggestion` — "I would write it this way": optional, skipped unless the developer picks it.
+
+**Reachable states.** A finding that holds only in one combination of feature flags or settings: read each one's
+production value where the repository rules say how (`docs/agents/skills/review-diff.md`). The combination never
+occurs on production → no finding. It occurs, or no source says → the finding stands; quote the production value or
+say that none was found.
+
 When the user picked one reviewer per axis, spawn a reviewer (`harness.md` «Roles») per axis instead, both in one
 message. Each prompt carries the diff command, commit list, untracked files, and that axis's text below; Spec adds the
 spec file paths and the tracker issue text, Standards adds the standards file paths and the smell baseline pasted in
@@ -103,22 +118,30 @@ full. Both prompts also carry:
 
 **Spec axis:**
 
-> Report (a) `plan.md` Result and Criteria missing or partial; (b) behaviour in the diff nobody asked for, or outside
+> Report (a) `plan.md` Result and Checks missing or partial; (b) behaviour in the diff nobody asked for, or outside
 > the plan's Boundaries (scope creep); (c) requirements implemented but looking wrong, including screens or texts
 > that differ from the behaviour spec; (d) a finding from the plan's Stop conditions, or code that departs from a
-> decision, contract or boundary of `design.md`; (e) defects: an input or state
-> that crashes or gives a wrong result, with that input or state. Mark each `hard` (a defect, a broken requirement or
-> boundary) or `judgement` (a departure someone must decide on, or intent you cannot tell — phrase it as a question
-> with the options). Quote the spec line for each. Under 400 words.
+> decision, contract or boundary of `design.md`; (e) defects: a reachable input or state that crashes or gives a
+> wrong result, with that input or state. Label each by «Labels»: a departure someone must decide on, or intent you
+> cannot tell, is a `question` with the options. Quote the spec line for each.
+>
+> Before (b), trace the sibling implementations of the same path (other integrations, adapters, channels): the new
+> one behaving as they already do is no scope creep.
+>
+> Ask **where the certainty comes from**: every branch that reads an external response (a status code, an empty
+> body, an error field) and acts on one meaning of it needs evidence — a captured response, `notes.md`, a script
+> run. No evidence → `question`, naming the other meanings the response can carry and the run that settles it.
+> Extra defensive handling of an input nobody has observed goes to «Declined to judge». Under 400 words.
 
 **Standards axis:**
 
-> Report per file:line (a) every breach of a documented rule, citing file + rule — `hard`; (b) every baseline smell,
-> named, with the hunk quoted — `judgement`. Skip what the linter autofixes. Under 400 words.
+> Report per file:line (a) every breach of a documented rule, citing file + rule; (b) every baseline smell, named,
+> with the hunk quoted. Label each by the harm it causes («Labels»): a smell is at most a `nitpick`. Skip what the
+> linter autofixes. Under 400 words.
 
 **Done when:** both axes are written and the hygiene explorer (and the test reviewer, if spawned) has reported.
 
-## 7. Scope, checks, level, criteria
+## 7. Scope, checks, level, deviations
 
 Inline, from the diff and its callers:
 
@@ -129,22 +152,24 @@ Inline, from the diff and its callers:
 3. **Checks.** Per consequence, the check that can catch its failure: a unit test for isolated logic, `e2e` when
    components must work together, a static or artifact check for docs and config. Run the affected-scope tests
    (`unit` / `one-test` of `docs/agents/stack.md` «Commands»); the full suite runs in CI — read its result on the pull
-   request when there is one. A consequence whose failure no check can catch is a `hard` finding: name the missing test.
+   request when there is one. A consequence whose failure no check can catch is an `issue`: name the missing test.
 4. **Review level.** Start from `plan.md` «Developer review»: `no` → Agent; `yes` → Focused. Raise to Full when risk
    is High or the diff reaches past the plan's Boundaries. Focused and Full name the exact `file:line` ranges or
    decisions the developer must read.
-5. **Criteria.** Check each `plan.md` «Criteria» item against the diff. Holds → tick it `[x]` in `plan.md`. Fails or
-   unverifiable → leave it unticked; it is a deviation.
+5. **Deviations.** Compare the diff with `plan.md` «Result» and «Checks». Each item the diff misses or departs from
+   is a deviation.
 
-**Done when:** every consequence has a check with its result, and every criterion is ticked or listed as a deviation.
+**Done when:** every consequence has a check with its result, and every departure from the plan is listed as a
+deviation.
 
-## 8. Write the review file
+## 8. Write the review files
 
 The scope's review file is `.ai/tasks/<key>-N-*/reviews/<BB>-<part>-review-NN.md` for a batch, `reviews/review-NN.md`
 otherwise; `NN` is one past the latest round of that scope (`01` for the first). The file is self-contained: a fixer in
-another session reads only it. The hygiene explorer's and the test reviewer's findings fold into Standards, each tagged
-«hygiene» or «test review», both `hard`. IDs stay stable across rounds: `SPEC-n`, `STD-n`, numbering continues from the
-previous round.
+another session reads only it, in English. The hygiene explorer's and the test reviewer's findings fold into Standards,
+each tagged «hygiene» or «test review», labelled by the same harm test as your own. IDs stay stable across rounds:
+`SPEC-n`, `STD-n`, numbering continues from the previous round. `issue` items need no decision; `nitpick`,
+`question` and `suggestion` start at `decision: ?`.
 
 ```markdown
 # <KEY>-N review NN
@@ -153,17 +178,20 @@ Task: <tracker link>
 Base: `<base>` · Commits: `<first>..<last>`
 <"No plan.md — checked against the tracker issue only." — when there is no plan>
 
-Fixer: fix every open item that is `hard` or `decision: fix`. Tick it `[x]` and add one `fixed:` line saying what
-changed. Leave `decision: ?` and `decision: skip` items untouched.
+Fixer: fix every open `issue` and every item at `decision: fix`. Tick it `[x]` and add one `fixed:` line saying
+what changed. Leave `decision: ?` and `decision: skip` items untouched.
 
 ## Previous round
 - SPEC-1 closed · STD-2 reopened: <why>
 
 ## Spec
-- [ ] **SPEC-3** hard · `path/file.py:42` — <problem>. Spec: "<quoted line>" → <fix direction>
+- [ ] **SPEC-3** issue · `path/file.py:42` — <problem>. Harm: <who, what breaks, which state>. Spec: "<quoted
+  line>" → <fix direction>
+- [ ] **SPEC-4** question · decision: ? · `path/file.py:60` — <what is unknown>. Decides: <what changes with the
+  answer>. Check: <run or lookup that settles it>
 
 ## Standards
-- [ ] **STD-4** judgement · decision: ? · `path/file.py:58` — possible <smell>: <problem> → <fix direction>
+- [ ] **STD-5** nitpick · decision: ? · `path/file.py:58` — possible <smell>: <problem> → <fix direction>
 
 ## Declined to judge
 - Spec | Standards · <what> — <why it is outside the axis>
@@ -179,16 +207,42 @@ changed. Leave `decision: ?` and `decision: skip` items untouched.
 - <consequence> → <check> → <passed | failed | CI pending>
 
 ## Deviations
-- <unticked criterion or departure from the plan> — <why>
+- <departure from the plan> — <why>
 ```
 
 Omit «Previous round» on round 01, «Declined to judge» and «Deviations» when there are none. An empty axis keeps its heading with «none».
 
-The developer answers a `judgement` item by setting its `decision` to `fix` or `skip` in the file; work that should
-happen later is `skip` plus a tracker task. A batch with no open `hard` item and no `decision: ?` left → tick
-`Agent review` in the map.
+The task language of `docs/agents/issue-tracker.md` «Conventions» is not English → also write the developer's file
+next to it, `review-NN.<lang>.md` (`<BB>-<part>-review-NN.<lang>.md` for a batch), from the finished English file:
+prose in that language, one sentence per finding saying what is wrong and why it matters, grouped under `issue`,
+`question`, `nitpick`, `suggestion` in the English file's order. Name the file and function in words; no IDs, rule
+citations or line ranges. End with the review level and the places the developer must read. The English file stays
+the one the fixer works from and the developer sets decisions in.
 
-In chat: the file path, findings count per axis, the worst finding within each axis, the review level, and the next
-step — the developer sets the decisions, then `/develop` with the review file.
+```markdown
+# <KEY>-N review NN
 
-_Last modified: 2026-11-11_
+## issue
+- <file, function>: <what is wrong and what it leads to>
+
+## question
+- <file, function>: <what is unknown and how to check it>
+
+## nitpick
+- <file, function>: <what to change>
+
+## suggestion
+- <file, function>: <how it could be written instead>
+
+## What to read
+<level> — <places and what to decide in them>
+```
+
+The developer answers a `nitpick`, `question` or `suggestion` by setting its `decision` to `fix` or `skip` in the
+English file; work that should happen later is `skip` plus a tracker task. A batch with no open `issue` and no
+`decision: ?` left → tick `Agent review` in the map.
+
+In chat, in the user's language: the file paths, the count per label, the worst `issue` in one sentence, the review
+level, and the next step — the developer sets the decisions, then `/develop` with the review file.
+
+_Last modified: 2026-11-26_

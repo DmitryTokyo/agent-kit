@@ -11,7 +11,7 @@ Every call to the host is an operation of `docs/agents/git.md` «Pull requests»
 2. Run every check from the review file's consequences, else from `plan.md` «Checks». A failed check → stop and report
    it: no pull request opens on a red check.
 3. Write the description in English. Every line says what the diff and CI cannot: why, what stays unverified, what a
-   human must check, where the work departs from the plan. Passed checks, met criteria and code read back as «passed»
+   human must check, where the work departs from the plan. Passed checks and code read back as «passed»
    stay out. Sections in order:
    - No heading: one bold sentence on what the pull request does and why; then `Task: <tracker link>` ·
      `Risk: <plan.md «Classification» level>` · `Review: <Agent, Focused or Full>` (without a review file, derive it as
@@ -19,8 +19,8 @@ Every call to the host is an operation of `docs/agents/git.md` «Pull requests»
    - `## Needs a human` — one bullet each: a `file:line` range or decision with the question the developer must
      answer (Focused and Full review), a check that needs the developer's access or decision phrased as the action to
      take, the part's manual check cases. None → omit the section.
-   - `## Deviations` — unticked criteria and departures from the plan (commits outside the task included), each with
-     why. None → omit the section.
+   - `## Deviations` — departures from the plan's «Result» and «Checks» (commits outside the task included), each
+     with why. None → omit the section.
    - `## Plan` — `plan.md`, `research.md` and `design.md` in collapsed `<details>` blocks: `.ai/` is not in the
      repository. An epic's design goes in with its «Summary and key decisions» section only.
 

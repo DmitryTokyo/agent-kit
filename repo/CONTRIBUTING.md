@@ -96,10 +96,11 @@ The local documents are the working copy; each approved version is also copied t
 
 ### Plan
 
-The developer reads one short `plan.md` and approves it before code: classification, route, result, criteria,
+The developer reads one short `plan.md` and approves it before code: classification, route, result,
 boundaries, checks, stop conditions and whether the developer reviews the change. Workflow 3 adds the order of the parts
 and the checkpoints where the developer takes part, and the plan is as long as its parts need. Checks are approved
-there, once; development returns to the developer only on a deviation from the plan. The tracker task holds only
+there, once; development returns to the developer only on a deviation from the plan. Review compares the diff with
+the plan's result and checks, and a departure goes to the pull request as a deviation. The tracker task holds only
 Problem, Goal and Links, plus its status and labels.
 
 ## Feature workflow
@@ -129,7 +130,7 @@ A feature is a task in the tracker (`docs/agents/issue-tracker.md`). Its working
    welcome — the review file in `.ai/tasks/{{key}}-N-<slug>/reviews/`, see «Code review». The developer sets the
    decisions, `/develop` with the review file fixes them and ticks `Agent review`.
 6. `/merge-request` — pushes the branch and opens the pull request: risk, review level, deviations,
-   consequences → checks → results, criteria, the plan.
+   consequences → checks → results, the plan.
 7. The developer's review on the pull request, when the plan's `Developer review` is `yes` — comments on lines of the
    diff; `/merge-request` works the chosen threads, commits the round as one commit, pushes and replies in each
    thread. The developer resolves threads and ticks the gate.
@@ -150,13 +151,18 @@ A feature is a task in the tracker (`docs/agents/issue-tracker.md`). Its working
 
 ## Code review
 
-The agent review (`/review-diff`) writes one English file per round,
-`.ai/tasks/{{key}}-N-<slug>/reviews/<BB>-<part>-review-NN.md` for a batch or `reviews/review-NN.md` otherwise. Each
-finding has a stable ID (`SPEC-n` for the plan and the task, `STD-n` for the code rules) and is either:
+The agent review (`/review-diff`) writes one English file per round for the fixer,
+`.ai/tasks/{{key}}-N-<slug>/reviews/<BB>-<part>-review-NN.md` for a batch or `reviews/review-NN.md` otherwise, and,
+when the task language is not English, a short `review-NN.<lang>.md` beside it for the developer. Each finding has a
+stable ID (`SPEC-n` for the plan and the task, `STD-n` for the code rules) and one label:
 
-- `hard` — a defect, a broken requirement, boundary or documented rule; always fixed;
-- `judgement` — a smell or a departure someone must decide on; the developer sets `decision: fix` or `decision: skip`
-  in the file. Work for later is `skip` plus a tracker task.
+- `issue` — names the harm: who is hit, what breaks, in which state production can reach; always fixed;
+- `nitpick` — naming, style, a rule breach with no harm; at most 3 per review;
+- `question` — only the developer can settle it; the finding names what the answer decides and how to check it;
+- `suggestion` — an optional alternative.
+
+The developer sets `decision: fix` or `decision: skip` on every item but an `issue`, in the English file. Work for
+later is `skip` plus a tracker task.
 
 The file also sets the review level — Agent (no developer review), Focused (the named `file:line` ranges) or Full —
 the affected scope, every consequence with the check that catches it, and the deviations from the plan.

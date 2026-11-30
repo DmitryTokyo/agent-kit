@@ -13,9 +13,6 @@ Each `Result` item carries:
 2. **Effect.** What the actor sees, or what the system sends, stores, refuses.
 3. **Fact behind it.** Only when the effect alone looks arbitrary: one clause inside the same sentence.
 
-Each `Criteria` item is a `- [ ]` condition a reviewer confirms in the diff or a run: "the checkout screen shows the
-pickup point", not "the code is clean".
-
 Each `Checks` item is a consequence the change can break and how it is checked: `condition → expected result ·
 test: new`. A behaviour that stays as it is gets a check only when the change shares its code path.
 

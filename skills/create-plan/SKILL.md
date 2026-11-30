@@ -14,7 +14,7 @@ The behaviour spec is the document `docs/agents/product.md` «Behaviour spec» n
 A task gets two documents with two readers:
 
 - `plan.md` — the **developer plan**: one screen the developer reads and approves before code. Classification, route,
-  result, criteria, boundaries, checks, stop conditions, developer review.
+  result, boundaries, checks, stop conditions, developer review.
 - `agent.md` — the **agent instruction**: where to look, what to change and how the checks become tests. It links the
   plan and never repeats it.
 - `integration.md` — the **integration test spec**, read only after the code is written (`/integration-test`).
@@ -56,8 +56,9 @@ Behaviour none of these settle is a product gap: ask the user. Never invent it.
 
 ## Output
 
-`plan.md` + `agent.md`, plus `integration.md` when the change alters what a request to an entry point leaves in the
-stored state and `docs/agents/testing.md` «Integration tests» is not `none`.
+`plan.md` + `agent.md` (a small plan: `plan.md` alone, «Small plan»), plus `integration.md` when the change alters
+what a request to an entry point leaves in the stored state and `docs/agents/testing.md` «Integration tests» is not
+`none`.
 
 Research is `/research`, design is `/create-design`.
 
@@ -75,7 +76,44 @@ code and fill the plan's classification and route from it. `research.md` already
 
 ## plan.md
 
-The developer reads it. Written per [writing-for-humans.md](writing-for-humans.md). Fits one screen.
+The developer reads it, in the task language of `docs/agents/issue-tracker.md` «Conventions»; headings, code names,
+paths and flag names stay English. Written per [writing-for-humans.md](writing-for-humans.md). Fits one screen.
+
+Pick the size after classifying:
+
+- **Small plan** — workflow 1, ~50 production lines or fewer (`docs/agents/stack.md` «Line count»), 1–2 files, one
+  layer of `docs/agents/code-rules.md` «Layers».
+- **Full plan** — everything else.
+
+Both sizes: a branch, fallback or check covers a case from the tracker issue or from real data read this session.
+Every other case the agent thinks of is one line in «Not doing» (small) or «Untouched» (full), never code.
+
+### Small plan
+
+```markdown
+# <KEY>-N: <title>
+
+Task: <tracker link>
+Version: <N>
+
+## Result
+
+- <before → after, what the actor or the system sees>
+
+## Checks
+
+- <condition → expected result> · <test: new | extend existing | none — why>
+
+## Not doing
+
+- <a case the agent noticed that neither the task nor the data shows>
+
+Delivery: commits on the branch (~N lines)
+```
+
+Two to four lines in `Result` and `Checks` each. No `agent.md`, no builder check.
+
+### Full plan
 
 ```markdown
 # <KEY>-N: <title>
@@ -96,10 +134,6 @@ and design.md; a task of an epic — the epic's design.md>
 ## Result
 
 - <before → after, what the actor or the system sees>
-
-## Criteria
-
-- [ ] <checkable acceptance criterion>
 
 ## Boundaries
 
@@ -126,8 +160,8 @@ Checkpoints: <point in the work → what the developer does>
 Delivery: <commits on the branch (~N lines) | tickets (~N lines)>
 ```
 
-- **Criteria** and **Boundaries** are the task's acceptance criteria and scope; the tracker task holds only Problem,
-  Goal and Links. A criterion is checkable against the diff; review ticks it.
+- **Boundaries** is the task's scope; the tracker task holds only Problem, Goal and Links. `Result` and `Checks` are
+  what review compares the diff with.
 - **Checks** are the only place tests are decided: one line per consequence the change can break. A test line names
   observable behaviour, never a query count or a private helper (`~/.agents/skills/test-writer/rules.md` «Test
   observable behavior», `docs/agents/testing.md`), and the change that turns it red; a result that already held
@@ -193,7 +227,7 @@ A heading and a few sentences:
 
 ### What stays out of agent.md
 
-- anything the plan already says: classification, result, criteria, checks, boundaries;
+- anything the plan already says: classification, result, checks, boundaries;
 - justifications, benefits, comparison of options — they live in `research.md` and `design.md`;
 - finished code or test code — the agent writes it, looking at the named file;
 - logs and measurements.
@@ -214,8 +248,9 @@ English, terse. One integration test for the task's main path, written by `/inte
 
 ## Formatting
 
-All documents are English. UI texts and button labels stay verbatim in any document. Wrap at 120 characters — code
-blocks, tables and URLs stay unbroken. The chat with the user stays in the user's language.
+`plan.md` is in the task language (see «plan.md»); `agent.md` and `integration.md` are English. UI texts and button
+labels stay verbatim in any document. Wrap at 120 characters — code blocks, tables and URLs stay unbroken. The chat
+with the user stays in the user's language.
 
 ## Workflow
 
@@ -226,7 +261,7 @@ blocks, tables and URLs stay unbroken. The chat with the user stays in the user'
    until they are answered.
 3. Draft `plan.md` and ask the user with its full text (`docs/agents/harness.md` «Actions»). Iterate until the
    developer approves; then write `plan.md` and copy it to the tracker (`docs/agents/issue-tracker.md` «Document
-   copies»). The tracker task stays as it is.
+   copies»). The tracker task stays as it is. Small plan: go to step 6.
 4. Write `agent.md`, then check it against «What stays out of agent.md» and cut what is found. Write
    `integration.md` when the change calls for it; `agent.md` never names it.
 5. **Builder check** — an explorer (`docs/agents/harness.md` «Roles») reads only `plan.md` and `agent.md` (workflow 3:
@@ -240,4 +275,4 @@ blocks, tables and URLs stay unbroken. The chat with the user stays in the user'
 A plan changed after approval: ask the user with the changed lines before editing `plan.md`, raise `Version`, copy
 the new version to the tracker.
 
-_Last modified: 2026-11-17_
+_Last modified: 2026-11-26_

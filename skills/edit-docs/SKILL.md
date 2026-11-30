@@ -49,7 +49,7 @@ Workflow 1. Documentation change.
 - Untouched: application code
 ```
 
-Two to five lines in `Result` and `Boundaries` together. No `Classification`, `Criteria` or `Checks`; no `agent.md`.
+Two to five lines in `Result` and `Boundaries` together. No `Classification` or `Checks`; no `agent.md`.
 English, wrapped at 120 characters. Ask the user with its text (`docs/agents/harness.md` «Actions») only when the
 request leaves the files or the intent unclear; otherwise go on.
 
@@ -72,4 +72,4 @@ Show `git diff --stat`, then commit through `/git-commit-message`. The first pus
 
 Done when: the commit exists.
 
-_Last modified: 2026-11-17_
+_Last modified: 2026-11-26_

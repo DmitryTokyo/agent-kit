@@ -19,7 +19,7 @@ Break the approved plan into **tickets**: one ticket = one commit, at most 100 l
 
 ### 1. Gather context
 
-Read `plan.md` (its `Criteria` are the acceptance criteria, its `Checks` the tests), `agent.md` and `research.md` from
+Read `plan.md` (its `Result` gives the acceptance criteria, its `Checks` the tests), `agent.md` and `research.md` from
 the task folder. Ask for the key if the folder is unclear. `plan.md` says `Delivery: commits` → stop: the task goes to
 `/develop` without tickets.
 
@@ -227,4 +227,4 @@ The user ticks every case in the product. A failed case becomes a new ticket of 
   them as `Mode`, `no tests`, `Gates`, `Agent review`, `Manual check`.
 - English, wrapped at 120 characters. UI texts and button labels stay verbatim.
 
-_Last modified: 2026-11-11_
+_Last modified: 2026-11-26_

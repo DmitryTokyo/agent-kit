@@ -71,8 +71,8 @@ Nothing is staged, committed or pushed: the user reviews the worktree with `git 
 The last ticket of the task closes the task's work, under `/orchestrate` too:
 
 1. A worker (`docs/agents/harness.md` «Roles»), standard tier, reviews the whole branch diff
-   (`git diff <main>...HEAD` plus the worktree) against `plan.md` «Criteria» and ticks each criterion it confirms. Every
-   unticked criterion goes into «Output» as a deviation: it goes to the pull request.
+   (`git diff <main>...HEAD` plus the worktree) against `plan.md` «Result» and «Checks». Every departure goes into
+   «Output» as a deviation: it goes to the pull request.
 2. The task folder has `integration.md` → a worker, standard tier, with the subagent prompt of `harness.md` for
    `~/.agents/skills/integration-test/SKILL.md` and the `integration.md` path. Its report goes into «Output».
 
@@ -81,4 +81,4 @@ The last ticket of the task closes the task's work, under `/orchestrate` too:
 Three lines: the commit with its line count (code, tests) under `/orchestrate`, otherwise «not committed», the
 departures from the ticket or `plan.md` with their reason (or «none»), the next unticked ticket of the map.
 
-_Last modified: 2026-11-11_
+_Last modified: 2026-11-26_
