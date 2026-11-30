@@ -1,11 +1,13 @@
 ---
 name: create-plan
-description: Classify a tracker <KEY>-N task and write its plan into .ai/tasks/<key>-N-<slug>/ — plan.md (developer plan) + agent.md (agent instruction). Use when the user asks for a plan or a hand-off for another agent or thread.
+description: Classify a tracker <KEY>-N task and write its plan into .ai/tasks/<key>-N-<slug>/ — plan-human.md (human plan) + plan-agent.md (agent plan). Use when the user asks for a plan or a hand-off for another agent or thread.
 ---
 
 # Create plan
 
 Repository rules: read `docs/agents/skills/create-plan.md` first, if it exists; its rules win over this skill's text. Say which file you read, or that there is none.
+
+An older task has `plan.md` and `agent.md`: read them as `plan-human.md` and `plan-agent.md`.
 
 `<KEY>` is the task key of `docs/agents/issue-tracker.md` «Tracker»; `<key>` is its lowercase form.
 
@@ -13,17 +15,17 @@ The behaviour spec is the document `docs/agents/product.md` «Behaviour spec» n
 
 A task gets two documents with two readers:
 
-- `plan.md` — the **developer plan**: one screen the developer reads and approves before code. Classification, route,
+- `plan-human.md` — the **human plan**: one screen the developer reads and approves before code. Classification, route,
   result, boundaries, checks, stop conditions, developer review.
-- `agent.md` — the **agent instruction**: where to look, what to change and how the checks become tests. It links the
+- `plan-agent.md` — the **agent plan**: where to look, what to change and how the checks become tests. It links the
   plan and never repeats it.
 - `integration.md` — the **integration test spec**, read only after the code is written (`/integration-test`).
 
 ## Where it lives
 
 ```text
-.ai/tasks/<key>-<N>-<short-kebab-description>/plan.md
-.ai/tasks/<key>-<N>-<short-kebab-description>/agent.md
+.ai/tasks/<key>-<N>-<short-kebab-description>/plan-human.md
+.ai/tasks/<key>-<N>-<short-kebab-description>/plan-agent.md
 .ai/tasks/<key>-<N>-<short-kebab-description>/integration.md
 ```
 
@@ -56,7 +58,7 @@ Behaviour none of these settle is a product gap: ask the user. Never invent it.
 
 ## Output
 
-`plan.md` + `agent.md` (a small plan: `plan.md` alone, «Small plan»), plus `integration.md` when the change alters
+`plan-human.md` + `plan-agent.md` (a small plan: `plan-human.md` alone, «Small plan»), plus `integration.md` when the change alters
 what a request to an entry point leaves in the stored state and `docs/agents/testing.md` «Integration tests» is not
 `none`.
 
@@ -74,7 +76,7 @@ code and fill the plan's classification and route from it. `research.md` already
 - A task of an epic → its route is chosen against the epic's design: usually workflow 1 or 2, workflow 3 when the task
   needs decisions the design left open.
 
-## plan.md
+## plan-human.md
 
 The developer reads it, in the task language of `docs/agents/issue-tracker.md` «Conventions»; headings, code names,
 paths and flag names stay English. Written per [writing-for-humans.md](writing-for-humans.md). Fits one screen.
@@ -111,7 +113,7 @@ Version: <N>
 Delivery: commits on the branch (~N lines)
 ```
 
-Two to four lines in `Result` and `Checks` each. No `agent.md`, no builder check.
+Two to four lines in `Result` and `Checks` each. No `plan-agent.md`, no builder check.
 
 ### Full plan
 
@@ -170,7 +172,7 @@ Delivery: <commits on the branch (~N lines) | tickets (~N lines)>
   here and do not ask again.
 - **Research and design**: `Route` links them and the plan builds on them; each fact and each decision lives in its
   own document, the plan only orders the work and names the checks.
-- **Order** — workflow 3 only: the parts, what each delivers and what it waits for. `agent.md` «Parts» details the
+- **Order** — workflow 3 only: the parts, what each delivers and what it waits for. `plan-agent.md` «Parts» details the
   same parts and never reorders them. One part → omit.
 - **Stop conditions** — workflow 3 always has one: the approved design proves wrong → back to `/create-design`.
 - **Checkpoints** — workflow 3 only, omit when there are none: a point mid-work where the developer takes part (look
@@ -183,11 +185,11 @@ Delivery: <commits on the branch (~N lines) | tickets (~N lines)>
   link along with the folder.
 - **Version** starts at 1 and rises with each approval after the first.
 
-## agent.md
+## plan-agent.md
 
 English, terse, domain concepts by their names in the code.
 
-1. **Title** — `# <KEY>-N: Agent instruction`, then `Plan: plan.md` — the approved plan wins on any conflict.
+1. **Title** — `# <KEY>-N: Agent plan`, then `Plan: plan-human.md` — the approved plan wins on any conflict.
 2. **Implementation shape** — where new code lives (the layer of `docs/agents/code-rules.md` «Layers»), what is
    reused as-is.
 3. **Parts** — workflows 2 and 3 with tickets only, in the plan's `Order` when it has one: core edits, then parts
@@ -225,7 +227,7 @@ A heading and a few sentences:
   literals). The seam is the whole E2E harness of `docs/agents/testing.md`.
 - **`manual`** — nothing here: the check line in the plan is the case.
 
-### What stays out of agent.md
+### What stays out of plan-agent.md
 
 - anything the plan already says: classification, result, checks, boundaries;
 - justifications, benefits, comparison of options — they live in `research.md` and `design.md`;
@@ -248,7 +250,7 @@ English, terse. One integration test for the task's main path, written by `/inte
 
 ## Formatting
 
-`plan.md` is in the task language (see «plan.md»); `agent.md` and `integration.md` are English. UI texts and button
+`plan-human.md` is in the task language (see «plan-human.md»); `plan-agent.md` and `integration.md` are English. UI texts and button
 labels stay verbatim in any document. Wrap at 120 characters — code blocks, tables and URLs stay unbroken. The chat
 with the user stays in the user's language.
 
@@ -259,20 +261,20 @@ with the user stays in the user's language.
    options, values, states) has a source read this session: the database or the code. A fact that lives in another
    repository becomes questions for that repository's agent: write them, hand them to the user, and hold the plan
    until they are answered.
-3. Draft `plan.md` and ask the user with its full text (`docs/agents/harness.md` «Actions»). Iterate until the
-   developer approves; then write `plan.md` and copy it to the tracker (`docs/agents/issue-tracker.md` «Document
+3. Draft `plan-human.md` and ask the user with its full text (`docs/agents/harness.md` «Actions»). Iterate until the
+   developer approves; then write `plan-human.md` and copy it to the tracker (`docs/agents/issue-tracker.md` «Document
    copies»). The tracker task stays as it is. Small plan: go to step 6.
-4. Write `agent.md`, then check it against «What stays out of agent.md» and cut what is found. Write
-   `integration.md` when the change calls for it; `agent.md` never names it.
-5. **Builder check** — an explorer (`docs/agents/harness.md` «Roles») reads only `plan.md` and `agent.md` (workflow 3:
+4. Write `plan-agent.md`, then check it against «What stays out of plan-agent.md» and cut what is found. Write
+   `integration.md` when the change calls for it; `plan-agent.md` never names it.
+5. **Builder check** — an explorer (`docs/agents/harness.md` «Roles») reads only `plan-human.md` and `plan-agent.md` (workflow 3:
    and `design.md`) and reports
    which files it would open, what it would change, which tests it would write, and every question the two files leave
-   open. A question the sources settle → fix `agent.md` and run the check again; a question only the developer can
+   open. A question the sources settle → fix `plan-agent.md` and run the check again; a question only the developer can
    answer → ask the user. Done when a run reports no open question.
 6. Hand over the file paths written and the next skill: `Delivery: tickets` → `/to-tickets`, commits →
    `/develop`.
 
-A plan changed after approval: ask the user with the changed lines before editing `plan.md`, raise `Version`, copy
+A plan changed after approval: ask the user with the changed lines before editing `plan-human.md`, raise `Version`, copy
 the new version to the tracker.
 
 _Last modified: 2026-11-26_

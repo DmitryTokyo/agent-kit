@@ -96,7 +96,7 @@ The local documents are the working copy; each approved version is also copied t
 
 ### Plan
 
-The developer reads one short `plan.md` and approves it before code: classification, route, result,
+The developer reads one short `plan-human.md` and approves it before code: classification, route, result,
 boundaries, checks, stop conditions and whether the developer reviews the change. Workflow 3 adds the order of the parts
 and the checkpoints where the developer takes part, and the plan is as long as its parts need. Checks are approved
 there, once; development returns to the developer only on a deviation from the plan. Review compares the diff with
@@ -110,7 +110,7 @@ A feature is a task in the tracker (`docs/agents/issue-tracker.md`). Its working
 1. `/create-task` — the task in the tracker: Problem, Goal, Links.
 2. `/create-plan` — classification and route («Classify a task before code»). Workflow 2 →
    `/research` first; workflow 3 → `/research`, then `/create-design` («Research and design»).
-   Then the developer plan `plan.md` and the agent instruction `agent.md`. An epic: research and design for the whole
+   Then the human plan `plan-human.md` and the agent plan `plan-agent.md`. An epic: research and design for the whole
    initiative, then `/to-tasks` writes the roadmap, creates the epic and its tasks, and each task comes back to
    this step with the epic's design as its input. `Delivery: commits` → `/develop`;
    `Delivery: tickets` → step 3.

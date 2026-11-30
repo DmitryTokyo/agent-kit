@@ -30,7 +30,7 @@ Fixed: none | <file — what, one line each>
 Back to:
 - tests | code — <file:line — what is wrong and the rule it breaks>
 
-Departures from the ticket or plan.md: none | <what and why>
+Departures from the ticket or plan-human.md: none | <what and why>
 ```
 
 `clean` means every check passed with nothing left in `Back to`.

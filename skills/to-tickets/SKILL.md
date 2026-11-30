@@ -1,12 +1,14 @@
 ---
 name: to-tickets
-description: Split a task's approved plan (.ai/tasks/<key>-N-<slug>/plan.md + agent.md) into commit-sized ticket files under tickets/ and a map of batches, each part ending with its E2E and manual check tickets when the plan has such checks.
+description: Split a task's approved plan (.ai/tasks/<key>-N-<slug>/plan-human.md + plan-agent.md) into commit-sized ticket files under tickets/ and a map of batches, each part ending with its E2E and manual check tickets when the plan has such checks.
 disable-model-invocation: true
 ---
 
 # To tickets
 
 Repository rules: read `docs/agents/skills/to-tickets.md` first, if it exists; its rules win over this skill's text. Say which file you read, or that there is none.
+
+An older task has `plan.md` and `agent.md`: read them as `plan-human.md` and `plan-agent.md`.
 
 `<KEY>` is the task key of `docs/agents/issue-tracker.md` «Tracker»; `<key>` is its lowercase form.
 
@@ -19,13 +21,13 @@ Break the approved plan into **tickets**: one ticket = one commit, at most 100 l
 
 ### 1. Gather context
 
-Read `plan.md` (its `Result` gives the acceptance criteria, its `Checks` the tests), `agent.md` and `research.md` from
-the task folder. Ask for the key if the folder is unclear. `plan.md` says `Delivery: commits` → stop: the task goes to
+Read `plan-human.md` (its `Result` gives the acceptance criteria, its `Checks` the tests), `plan-agent.md` and `research.md` from
+the task folder. Ask for the key if the folder is unclear. `plan-human.md` says `Delivery: commits` → stop: the task goes to
 `/develop` without tickets.
 
 ### 2. Draft tickets
 
-- Slice along `agent.md` «What to fix». Every commit keeps the product working. Layer slices are fine while the new
+- Slice along `plan-agent.md` «What to fix». Every commit keeps the product working. Layer slices are fine while the new
   code is unreachable — the ticket that wires it into a handler comes last in its part.
 - Estimate lines per ticket. Over 100 lines → split at a seam where each part keeps its own acceptance criterion; no
   such seam → the ticket stays whole.
@@ -36,7 +38,7 @@ the task folder. Ask for the key if the folder is unclear. `plan.md` says `Deliv
   - an input form → its display (fields, choices, initial values) and its validation + save;
   - client-side code → by behaviour (show or hide by a condition, a cascade of dependent fields), ~50 lines each.
 - The rules of `docs/agents/code-rules.md` «Ticket slicing»; they win over the seams above.
-- Each line of `plan.md` «Checks» lands in exactly one ticket, by its mark:
+- Each line of `plan-human.md` «Checks» lands in exactly one ticket, by its mark:
   - `new` / `extend existing` → the `Tests` of the development ticket whose edit it checks;
   - `e2e` → the part's E2E ticket;
   - `manual` → the part's check ticket;
@@ -46,12 +48,12 @@ the task folder. Ask for the key if the folder is unclear. `plan.md` says `Deliv
 - A ticket where one part is `TDD` and another `no tests`, and the parts can be delivered and committed separately →
   split in two. A part that only supports the other (a schema migration for a model) stays in the `TDD` ticket.
 - Each ticket lists its **blockers**: only tickets that genuinely gate it.
-- Parts: take them from `agent.md` «Parts» (older plans: `plan.md` «Parts» or «Branches»). None → one part.
+- Parts: take them from `plan-agent.md` «Parts» (older plans: `plan-human.md` «Parts» or «Branches»). None → one part.
 - Each part closes in this order: development tickets → the E2E ticket → the check ticket.
-  - The E2E ticket has **Mode** `E2E`, carries the part's `e2e` scenarios from `agent.md` «Tests» and is blocked by
+  - The E2E ticket has **Mode** `E2E`, carries the part's `e2e` scenarios from `plan-agent.md` «Tests» and is blocked by
     every development ticket of the part. No `e2e` line for the part → no E2E ticket.
   - The check ticket is blocked by the E2E ticket alone; without one — by every development ticket of the part. Its
-    cases are the `plan.md` «Checks» lines marked `manual` for that part (older plans: «Manual checks»). None → no
+    cases are the `plan-human.md` «Checks» lines marked `manual` for that part (older plans: «Manual checks»). None → no
     check ticket.
 - A part has at most 6 development tickets: one part is one batch and one pull request. More → split it into two parts,
   each named after what it delivers (`checkout-map`, `pickup-step`), not numbered (`checkout (1)`). A part that can't
@@ -143,7 +145,7 @@ batches in «After» is ticked.
 - Gates, in this order, each ticked by:
   - `Agent review` — always; `/develop` after it closes every finding of the review file, or
     `/review-diff` when the review has none;
-  - `Developer review` — only when `plan.md` «Developer review» is `yes`; the user ticks it on the pull request;
+  - `Developer review` — only when `plan-human.md` «Developer review» is `yes`; the user ticks it on the pull request;
   - `Manual check` — only when the part has a check ticket; the user, once every case of it is ticked.
 
 ## Ticket template
@@ -153,7 +155,7 @@ batches in «After» is ticked.
 
 **What to do:** behaviour from an actor's perspective, not a layer-by-layer list.
 
-**Plan:** agent.md «What to fix» <N, M>.
+**Plan:** plan-agent.md «What to fix» <N, M>.
 
 **Size:** ~<N> lines.
 
@@ -167,7 +169,7 @@ batches in «After» is ticked.
 
 **Tests:**
 
-- <check line copied from plan.md «Checks»>
+- <check line copied from plan-human.md «Checks»>
 ```
 
 Mode `no tests` — `Tests` holds one line: why, and how it is checked by hand.
@@ -179,7 +181,7 @@ Mode `no tests` — `Tests` holds one line: why, and how it is checked by hand.
 
 **What to do:** the part's behaviour is checked by `e2e`.
 
-**Plan:** agent.md «Tests», the part's e2e scenarios.
+**Plan:** plan-agent.md «Tests», the part's e2e scenarios.
 
 **Size:** 0 lines of production code, <N> scenarios.
 
@@ -197,7 +199,7 @@ Mode `no tests` — `Tests` holds one line: why, and how it is checked by hand.
 - [ ] `e2e` green.
 ```
 
-One checklist item per scenario, copied from `agent.md` «Tests» with its title and sub-bullets. `/tdd-develop` runs the ticket; a scenario that stays red becomes a new development ticket of the same part.
+One checklist item per scenario, copied from `plan-agent.md` «Tests» with its title and sub-bullets. `/tdd-develop` runs the ticket; a scenario that stays red becomes a new development ticket of the same part.
 
 ## Check ticket template
 

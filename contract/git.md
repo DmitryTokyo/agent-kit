@@ -43,6 +43,6 @@ that adds the token inside its own process (the token is never printed) -->. `/m
 | read its state (open, merged) | <!-- fill, e.g. `gh pr view <number> --json state` --> |
 | find the merged pull request of a branch | <!-- fill, e.g. `gh pr list --head <branch> --state merged --json number,url` --> |
 
-Title `<KEY>-N: <title from plan.md>`; a part's pull request adds ` — <part>`. The body ends with the footer of
+Title `<KEY>-N: <title from plan-human.md>`; a part's pull request adds ` — <part>`. The body ends with the footer of
 `harness.md` «Agent identity» when the harness has one. A call fails → report the pushed branch and ask the user to
 open the pull request.

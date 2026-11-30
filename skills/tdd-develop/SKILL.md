@@ -7,6 +7,8 @@ description: "Implement one ticket from .ai/tasks/<key>-N-*/tickets/ — test-fi
 
 Repository rules: read `docs/agents/skills/tdd-develop.md` first, if it exists; its rules win over this skill's text. Say which file you read, or that there is none.
 
+An older task has `plan.md` and `agent.md`: read them as `plan-human.md` and `plan-agent.md`.
+
 `<KEY>` is the task key of `docs/agents/issue-tracker.md` «Tracker»; `<key>` is its lowercase form.
 
 Commands (`check`, `unit`, `e2e`, `one-test`, `migrate`) are keys of `docs/agents/stack.md` «Commands». Actors: `docs/agents/product.md` «Actors».
@@ -30,7 +32,7 @@ Your context stays thin, so a whole `/orchestrate` batch fits one session:
 
 - From a ticket file you read only the `**Mode:**`, `**Blocked by:**` and `**Status:**` lines and the title; the map
   you read whole.
-- Code, diffs, tests, `plan.md`, `agent.md` and the skill files the subagents follow stay unread. Subagents read them.
+- Code, diffs, tests, `plan-human.md`, `plan-agent.md` and the skill files the subagents follow stay unread. Subagents read them.
 - The command output you read yourself is `check`.
 
 Every subagent is a worker (`docs/agents/harness.md` «Roles») on the tier named below, with the subagent prompt of `harness.md` for `~/.agents/skills/tdd-develop/<file>` and the ticket path.
@@ -39,7 +41,7 @@ Every subagent is a worker (`docs/agents/harness.md` «Roles») on the tier name
 
 1. A ticket in `Blocked by` not `done` → stop and tell the user.
 2. **Draft** — subagent on `draft.md`, standard tier. It writes `## Handoff` into the ticket and returns its deviations from the approved checks.
-3. No deviation → step 4 without asking: the developer approved the checks in `plan.md`. Deviations → ask the user (`docs/agents/harness.md` «Actions») with them. An answer → continue the draft subagent with it and print its new deviations. Done when every deviation has the user's answer.
+3. No deviation → step 4 without asking: the developer approved the checks in `plan-human.md`. Deviations → ask the user (`docs/agents/harness.md` «Actions») with them. An answer → continue the draft subagent with it and print its new deviations. Done when every deviation has the user's answer.
 4. **Tests** — subagent on `tests.md`, standard tier, unless the draft report says every case is `row`. Its report shows every `new` and `rewrite` test red for the expected reason before step 5.
 5. **Code** — subagent on `loop.md`, standard tier.
 6. **Review** — subagent on `review.md`, strong tier. Each item it sends back → continue the subagent that owns the file with it, then continue the reviewer to recheck those items. Done when the reviewer reports `clean`. The third recheck still `needs-fix` → ask the user (`docs/agents/harness.md` «Actions») with the open `Back to` items.
@@ -71,7 +73,7 @@ Nothing is staged, committed or pushed: the user reviews the worktree with `git 
 The last ticket of the task closes the task's work, under `/orchestrate` too:
 
 1. A worker (`docs/agents/harness.md` «Roles»), standard tier, reviews the whole branch diff
-   (`git diff <main>...HEAD` plus the worktree) against `plan.md` «Result» and «Checks». Every departure goes into
+   (`git diff <main>...HEAD` plus the worktree) against `plan-human.md` «Result» and «Checks». Every departure goes into
    «Output» as a deviation: it goes to the pull request.
 2. The task folder has `integration.md` → a worker, standard tier, with the subagent prompt of `harness.md` for
    `~/.agents/skills/integration-test/SKILL.md` and the `integration.md` path. Its report goes into «Output».
@@ -79,6 +81,6 @@ The last ticket of the task closes the task's work, under `/orchestrate` too:
 ## Output
 
 Three lines: the commit with its line count (code, tests) under `/orchestrate`, otherwise «not committed», the
-departures from the ticket or `plan.md` with their reason (or «none»), the next unticked ticket of the map.
+departures from the ticket or `plan-human.md` with their reason (or «none»), the next unticked ticket of the map.
 
 _Last modified: 2026-11-26_

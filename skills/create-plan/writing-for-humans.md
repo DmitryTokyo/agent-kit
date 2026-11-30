@@ -1,6 +1,6 @@
-# Writing plan.md for the developer
+# Writing plan-human.md for the developer
 
-The developer reads `plan.md` once and approves it. Each item describes observable behaviour: what an actor does and
+The developer reads `plan-human.md` once and approves it. Each item describes observable behaviour: what an actor does and
 sees, what the system sends, stores or refuses. One or two sentences per item, two or three items per section; in
 workflows 1 and 2 the whole plan fits one screen.
 

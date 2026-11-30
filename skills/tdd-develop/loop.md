@@ -1,12 +1,14 @@
 # TDD loop — code subagent rules
 
+An older task has `plan.md` and `agent.md`: read them as `plan-human.md` and `plan-agent.md`.
+
 `<KEY>` is the task key of `docs/agents/issue-tracker.md` «Tracker»; `<key>` is its lowercase form.
 
 Commands (`check`, `unit`, `e2e`, `one-test`, `migrate`) are keys of `docs/agents/stack.md` «Commands».
 
-Read the ticket file you were given, including its `## Handoff`, and in the task folder's `agent.md` exactly the
+Read the ticket file you were given, including its `## Handoff`, and in the task folder's `plan-agent.md` exactly the
 «What to fix» items its `**Plan:**` line names. Follow the Handoff rules.
-The Handoff cases are the whole test scope: `agent.md` «Tests» and the ticket's tests line stay unread.
+The Handoff cases are the whole test scope: `plan-agent.md` «Tests» and the ticket's tests line stay unread.
 
 Each Handoff case carries a mark:
 

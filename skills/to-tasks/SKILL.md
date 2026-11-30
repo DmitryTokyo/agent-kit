@@ -11,7 +11,7 @@ Repository rules: read `docs/agents/skills/to-tasks.md` first, if it exists; its
 `<KEY>` is the task key of `docs/agents/issue-tracker.md` «Tracker»; `<key>` is its lowercase form.
 
 An epic's plan is its **roadmap**: which tracker tasks deliver the approved design, in what order, and what is checked
-across them. Each task then gets its own `plan.md` through `/create-plan`, with the epic's design as its input.
+across them. Each task then gets its own `plan-human.md` through `/create-plan`, with the epic's design as its input.
 The roadmap slices the design and adds no new decisions.
 
 ## 1. Gather context

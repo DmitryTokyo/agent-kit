@@ -7,6 +7,8 @@ description: "Push the task or part branch and open its pull request, or work th
 
 Repository rules: read `docs/agents/skills/merge-request.md` first, if it exists; its rules win over this skill's text. Say which file you read, or that there is none.
 
+An older task has `plan.md` and `agent.md`: read them as `plan-human.md` and `plan-agent.md`.
+
 `<KEY>` is the task key of `docs/agents/issue-tracker.md` «Tracker»; `<key>` is its lowercase form.
 
 Commands (`check`, `unit`, `e2e`, `one-test`, `migrate`) are keys of `docs/agents/stack.md` «Commands».

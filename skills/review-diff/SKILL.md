@@ -7,6 +7,8 @@ description: "Review a batch of the ticket map (<KEY>-N <part>) or a diff since 
 
 Repository rules: read `docs/agents/skills/review-diff.md` first, if it exists; its rules win over this skill's text. Say which file you read, or that there is none.
 
+An older task has `plan.md` and `agent.md`: read them as `plan-human.md` and `plan-agent.md`.
+
 `<KEY>` is the task key of `docs/agents/issue-tracker.md` «Tracker»; `<key>` is its lowercase form.
 
 The behaviour spec is the document `docs/agents/product.md` «Behaviour spec» names. Actors: `docs/agents/product.md` «Actors».
@@ -34,15 +36,15 @@ Otherwise take the fixed point from the user; if none given, ask.
 ## 2. Find the spec
 
 1. Task key `<KEY>-N` from commit prefixes, or from the user. No key → ask the user and wait; never skip the spec.
-2. Task folder `.ai/tasks/<key>-N-*/` (case-insensitive): `plan.md`, `agent.md`, `research.md`, `design.md`,
-   `tickets/*.md`, and the latest review file of this scope (step 8) — the previous round, if any. `plan.md` names an
+2. Task folder `.ai/tasks/<key>-N-*/` (case-insensitive): `plan-human.md`, `plan-agent.md`, `research.md`, `design.md`,
+   `tickets/*.md`, and the latest review file of this scope (step 8) — the previous round, if any. `plan-human.md` names an
    `Epic:` → also `.ai/epics/<epic-slug>/design.md`.
 3. The tracker issue `<KEY>-N` via the tracker tools of `docs/agents/issue-tracker.md`: Problem and Goal. Older tasks
    carry `## Decisions` and acceptance criteria there: they are part of the spec.
 4. The behaviour spec — the sections for the screens the diff touches.
 
-No `plan.md` → the spec is the tracker issue alone; say so in the review. Where an older issue's `## Decisions` and
-`plan.md` disagree, the issue wins: report the gap, never bend the code toward the plan.
+No `plan-human.md` → the spec is the tracker issue alone; say so in the review. Where an older issue's `## Decisions` and
+`plan-human.md` disagree, the issue wins: report the gap, never bend the code toward the plan.
 
 ## 3. Collect standards sources
 
@@ -118,7 +120,7 @@ full. Both prompts also carry:
 
 **Spec axis:**
 
-> Report (a) `plan.md` Result and Checks missing or partial; (b) behaviour in the diff nobody asked for, or outside
+> Report (a) `plan-human.md` Result and Checks missing or partial; (b) behaviour in the diff nobody asked for, or outside
 > the plan's Boundaries (scope creep); (c) requirements implemented but looking wrong, including screens or texts
 > that differ from the behaviour spec; (d) a finding from the plan's Stop conditions, or code that departs from a
 > decision, contract or boundary of `design.md`; (e) defects: a reachable input or state that crashes or gives a
@@ -153,10 +155,10 @@ Inline, from the diff and its callers:
    components must work together, a static or artifact check for docs and config. Run the affected-scope tests
    (`unit` / `one-test` of `docs/agents/stack.md` «Commands»); the full suite runs in CI — read its result on the pull
    request when there is one. A consequence whose failure no check can catch is an `issue`: name the missing test.
-4. **Review level.** Start from `plan.md` «Developer review»: `no` → Agent; `yes` → Focused. Raise to Full when risk
+4. **Review level.** Start from `plan-human.md` «Developer review»: `no` → Agent; `yes` → Focused. Raise to Full when risk
    is High or the diff reaches past the plan's Boundaries. Focused and Full name the exact `file:line` ranges or
    decisions the developer must read.
-5. **Deviations.** Compare the diff with `plan.md` «Result» and «Checks». Each item the diff misses or departs from
+5. **Deviations.** Compare the diff with `plan-human.md` «Result» and «Checks». Each item the diff misses or departs from
    is a deviation.
 
 **Done when:** every consequence has a check with its result, and every departure from the plan is listed as a
@@ -176,7 +178,7 @@ each tagged «hygiene» or «test review», labelled by the same harm test as yo
 
 Task: <tracker link>
 Base: `<base>` · Commits: `<first>..<last>`
-<"No plan.md — checked against the tracker issue only." — when there is no plan>
+<"No plan-human.md — checked against the tracker issue only." — when there is no plan>
 
 Fixer: fix every open `issue` and every item at `decision: fix`. Tick it `[x]` and add one `fixed:` line saying
 what changed. Leave `decision: ?` and `decision: skip` items untouched.

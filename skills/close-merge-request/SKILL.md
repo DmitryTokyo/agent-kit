@@ -7,6 +7,8 @@ description: "Close a task after the user merged its pull request: link it in th
 
 Repository rules: read `docs/agents/skills/close-merge-request.md` first, if it exists; its rules win over this skill's text. Say which file you read, or that there is none.
 
+An older task has `plan.md` and `agent.md`: read them as `plan-human.md` and `plan-agent.md`.
+
 `<KEY>` is the task key of `docs/agents/issue-tracker.md` «Tracker»; `<key>` is its lowercase form. Every call to the
 host is an operation of `docs/agents/git.md` «Pull requests», run as that table says. A token never reaches the
 command line or the chat.
@@ -29,7 +31,7 @@ command line or the chat.
 7. `git switch <main> && git pull --ff-only`, then `git branch -D <branch>` for each merged branch that exists locally:
    after a squash or rebase merge git does not see it as merged, the host's state above is the check. A remote branch
    still on the host stays; name it in the report.
-8. A finished task → `mkdir -p .ai/done && mv .ai/tasks/<folder> .ai/done/`. Its `plan.md` names an
+8. A finished task → `mkdir -p .ai/done && mv .ai/tasks/<folder> .ai/done/`. Its `plan-human.md` names an
    `Epic: <epic-slug>` → move the epic's link to the folder along with it:
 
    ```bash

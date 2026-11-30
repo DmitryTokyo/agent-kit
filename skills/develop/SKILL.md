@@ -7,6 +7,8 @@ description: "Write or modify code directly, without a TDD ticket — a task who
 
 Repository rules: read `docs/agents/skills/develop.md` first, if it exists; its rules win over this skill's text. Say which file you read, or that there is none.
 
+An older task has `plan.md` and `agent.md`: read them as `plan-human.md` and `plan-agent.md`.
+
 Project context, domain language and guardrails live in `AGENTS.md` and `CONTEXT.md`. How code is written
 lives in `docs/agents/code-rules.md`: read it in full before writing code. Commands (`check`, `unit`, `e2e`, `migrate`)
 are keys of `docs/agents/stack.md` «Commands».
@@ -21,14 +23,14 @@ Then pick the input. Every input but a plain fix works on the task branch: get o
 
 ### A task with a plan
 
-The task folder `.ai/tasks/<key>-N-*/` with the approved `plan.md`. A plan with `## Not doing` and no `## Route` is a
-small plan: it has no `agent.md`. A full plan also needs `agent.md`. A required file is missing → stop: say which, the
-task key and title, and point to `/create-plan`. `plan.md` says `Delivery: tickets` and the folder has
+The task folder `.ai/tasks/<key>-N-*/` with the approved `plan-human.md`. A plan with `## Not doing` and no `## Route` is a
+small plan: it has no `plan-agent.md`. A full plan also needs `plan-agent.md`. A required file is missing → stop: say which, the
+task key and title, and point to `/create-plan`. `plan-human.md` says `Delivery: tickets` and the folder has
 no `tickets/` → stop and suggest `/to-tickets`.
 
 - Full plan: work inside its `Boundaries`. A finding from its `Stop conditions` → stop, show it and return the task to
   route selection.
-- Full plan: `agent.md` «What to fix» is the edit list; its «Tests» say where each test goes.
+- Full plan: `plan-agent.md` «What to fix» is the edit list; its «Tests» say where each test goes.
 - Small plan: `Result` is the edit list and `Checks` give the tests. Do no work listed in `Not doing`. The change
   outgrows the small plan limits of `/create-plan` → stop and return the task to route selection.
 - Tests are the plan's `Checks`: `new` / `extend existing` lines → through `/test-writer`; `e2e`, `manual`
@@ -93,9 +95,9 @@ Minimum code that solves the task: no features, abstractions, configurability or
 
 A task with a plan, also:
 
-4. Compare the diff with `plan.md` `Result` and `Checks`. The final report lists every departure as a deviation,
+4. Compare the diff with `plan-human.md` `Result` and `Checks`. The final report lists every departure as a deviation,
    with the reason — it goes to the pull request.
-5. Behaviour the plan does not describe, or a departure from it → append a check to the end of `plan.md` `Checks`:
+5. Behaviour the plan does not describe, or a departure from it → append a check to the end of `plan-human.md` `Checks`:
    `- <condition → expected result> (added in development)`. Never edit or remove existing items.
 6. The task folder has `integration.md` → `/integration-test`.
 7. The worktree stays uncommitted: the next step is `/git-commit-message`, then `/review-diff`.

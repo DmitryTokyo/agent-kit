@@ -17,15 +17,15 @@
 - Tracker IDs a skill needs on every call (project, task type, statuses, labels, assignee): <!-- fill: a file of the
   project that lists them, so a skill reads them there and does not query them again | none -->.
 - Blocking uses the tracker's native «blocks» relations.
-- A task description has three sections: Problem, Goal, Links. Scope and the expected result live in `plan.md`.
+- A task description has three sections: Problem, Goal, Links. Scope and the expected result live in `plan-human.md`.
 - Product Value and Work Type (`CONTRIBUTING.md` «Three axes») live in <!-- fill: label groups `Product Value` and
   `Work Type` | custom fields | the Problem section, when the tracker has neither -->.
 
 ## Working files
 
 `.ai/` is gitignored: edit and move files in it freely. A task's working files live in
-`.ai/tasks/<key>-N-<slug>/`: `research.md`, `design.md` (workflow 3, with large diagrams in `design/`), `plan.md`
-(the developer plan), `agent.md` (the agent instruction), `notes.md`, `tickets/` (a ticket is one commit, `00-map.md`
+`.ai/tasks/<key>-N-<slug>/`: `research.md`, `design.md` (workflow 3, with large diagrams in `design/`), `plan-human.md`
+(the human plan), `plan-agent.md` (the agent plan), `notes.md`, `tickets/` (a ticket is one commit, `00-map.md`
 is the batches and their progress), `reviews/` (the agent review rounds, per batch or for the whole task), `pr.md`
 (the pull request of each branch). A finished task's folder moves to `.ai/done/`.
 
@@ -55,7 +55,7 @@ Changed: <one line: what this version changed; «first version» for v1>
 <the document in full>
 ```
 
-`research.md`, `design.md`, `plan.md` and `roadmap.md` are copied; `agent.md`, `notes.md`, tickets and reviews are
+`research.md`, `design.md`, `plan-human.md` and `roadmap.md` are copied; `plan-agent.md`, `notes.md`, tickets and reviews are
 not. An epic not yet created in the tracker → its copies wait for `/to-tasks`. «none» → skip the step.
 
 ## When a skill says "publish to the tracker"

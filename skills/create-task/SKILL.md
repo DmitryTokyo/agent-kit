@@ -9,7 +9,7 @@ Repository rules: read `docs/agents/skills/create-task.md` first, if it exists; 
 
 The behaviour spec is the document `docs/agents/product.md` «Behaviour spec» names. Actors: `docs/agents/product.md` «Actors».
 
-The tracker of `docs/agents/issue-tracker.md` holds the task's problem, goal, links, status and labels. Scope and acceptance criteria come later, in the developer plan of `/create-plan`; commit-sized tickets in `/to-tickets`.
+The tracker of `docs/agents/issue-tracker.md` holds the task's problem, goal, links, status and labels. Scope and acceptance criteria come later, in the human plan of `/create-plan`; commit-sized tickets in `/to-tickets`.
 
 ## Defaults
 
@@ -45,7 +45,7 @@ What an actor can do after this task, 1–2 sentences.
 - <plan, research, pull request, related tasks; empty bullets are fine at creation>
 ```
 
-Scope, acceptance criteria and decisions go into `plan.md` (`/create-plan`), never into the task.
+Scope, acceptance criteria and decisions go into `plan-human.md` (`/create-plan`), never into the task.
 
 A task is sized to one coherent behaviour an actor notices — several commits, one manual check pass. Bigger → propose splitting it into several tasks before creating anything.
 
