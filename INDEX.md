@@ -101,15 +101,20 @@ Newest first.
 
 ### Unreleased — task and pull request for a person first, review triage, risk in every plan
 Fresh rules, on trial since 2026-12-01: not proven on real tasks yet.
-- **Task:** `create-task` writes Problem and Goal for the developer and Agent research with History below them, and
-  creates the task only after the developer approves the draft.
+- **Task:** `create-task` writes Problem and Goal for the developer and Agent research with History below them. It
+  asks only the status, picks priority, labels and the feature flag itself, creates the task and shows it after.
+  The flag rule works only with `Feature flags: used` in `issue-tracker.md`.
 - **Plan:** every plan states the risk. `create-plan` stops after the plan; the developer starts development.
 - **New skill:** `triage-review`. Every finding, an `issue` too, waits for `decision: fix` or `decision: skip`.
 - **Review:** the model that wrote the code never reviews it. `review-diff/prompt.md` is a ready prompt for another
   harness. The developer starts each review.
 - **Pull request:** what and why, risk, before merge, check locally, after merge, decisions; agent notes collapsed.
-- **Contract:** `stack.md` (load the variables, missing → stop), `issue-tracker.md` (task sections, feature flags,
-  `.ai/drafts/`, `.ai/reviews/`), `repo/CONTRIBUTING.md`, `repo/AGENTS.snippet.md`.
+  `merge-request` turns on auto-merge for a Low risk pull request that changes only the auto-merge paths of `git.md`;
+  `pr.md` records `auto-merge: yes | no`.
+- **Close:** a `pr.md` that names a merged pull request → `close-merge-request` runs before the first edit.
+- **Contract:** `stack.md` (load the variables, missing → stop), `issue-tracker.md` (task sections, feature flags
+  with the name pattern and the free-name check, `.ai/drafts/`, `.ai/reviews/`), `git.md` (auto-merge operation and
+  paths, close merged tasks before the first edit), `repo/CONTRIBUTING.md`, `repo/AGENTS.snippet.md`.
 - **To update a project:** link `triage-review` («Install skills»), carry the contract changes, and change
   `docs/agents/skills/*` that restate the old task shape or review rules.
 

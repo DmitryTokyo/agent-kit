@@ -1,6 +1,6 @@
 ---
 name: create-task
-description: Create tasks in the project's tracker (docs/agents/issue-tracker.md). Use when the user asks to create, add, file, or register a task, issue, bug, or work item, or to cut an epic into tasks.
+description: Create tasks in the project's tracker (docs/agents/issue-tracker.md). Use when the user asks to create, add, file, or register a task, issue, bug, or work item, or to cut an epic into tasks. Ask only a missing status; pick priority, labels and the feature flag yourself.
 ---
 
 # Create tracker tasks
@@ -20,16 +20,33 @@ The tracker of `docs/agents/issue-tracker.md` holds the task's problem, goal, ag
 
 ## Collect missing fields
 
-Infer what the user already supplied. Ask the user (`docs/agents/harness.md` «Actions») only for what's missing, in
-one message, before creating anything:
+Keep every value the user supplied. Status is the one field you ask. The user gave none → ask the user
+(`docs/agents/harness.md` «Actions») before you create anything: a short choice of the tracker's starting statuses
+(e.g. `Backlog`, `Todo`, `In Progress`). Any other status is accepted.
 
-- status — a short choice of the tracker's starting statuses (e.g. `Backlog`, `Todo`, `In Progress`), any other status
-  accepted;
-- priority — preserve the user's value; none given → ask, `Medium` as the recommended pick, `High` and `Urgent` as the
-  other choices, any other priority accepted;
-- project (epic), when the task clearly belongs to one and the user hasn't named it;
-- Product Value and Work Type (`CONTRIBUTING.md` «Three axes») — classify the task yourself and ask to confirm, your
-  pick first. Where they live in the tracker: `docs/agents/issue-tracker.md` «Conventions».
+Pick the other fields yourself. The user sees them after creation («Report») and corrects them in one phrase:
+
+- **Priority** — from the context of the request. No sign in the request → `Medium`.
+- **Project (epic)** — only when the task clearly belongs to one.
+- **Product Value and Work Type** — classify the task by `CONTRIBUTING.md` «Three axes». Where they live in the
+  tracker: `docs/agents/issue-tracker.md` «Conventions».
+- **Feature flag** — «Feature flag» below.
+
+## Feature flag
+
+Only when `docs/agents/issue-tracker.md` «Conventions» says `Feature flags: used`. Otherwise skip this section and
+write no flag line.
+
+A flag name or «no flag» from the user wins. Otherwise pick the flag by Work Type:
+
+- `Feature`, `Bug` → a flag.
+- Any other type → `none`.
+
+Name the flag by what the task does, in the words of its Goal. Use the name pattern of «Conventions». The name is
+free when `rg -F <flag>` finds nothing in the repository. «Conventions» names another free-name check → it passes too.
+The name is taken → pick another name and check it again.
+
+Done when: `Decisions` holds `Feature flag: <free name>` or `Feature flag: none — <Work Type>`.
 
 ## Task shape
 
@@ -75,8 +92,7 @@ Problem and Goal are for the developer. Everything below the rule is for the age
 - **Goal** — a person can check each bullet without the code. Constraints that the user named go here.
 - **Agent research** — each line comes from the user or from a fact you checked. Mark a guess `Unverified:` and an
   undecided point `Open:`. A requirement nobody asked for goes to the user as a question.
-- **Decisions** — what the user already decided. The repository uses feature flags (`issue-tracker.md` «Conventions»)
-  → a line `Feature flag: <name | none>` too.
+- **Decisions** — what the user already decided, and the flag line of «Feature flag».
 - **Prior work** — search `git log --oneline --grep=<area>`, `git log --oneline -S<symbol>` and task titles in the
   tracker. Print identifiers and titles, at most 10 lines per search. Nothing found → `- none found`.
 - Omit an empty section. `Prior work` and `History` always stay.
@@ -100,25 +116,16 @@ only added.
   `- <creation date> created · <author in the tracker> · unknown`.
 - The task is unclear → read `History` and the author first: another model may have written it.
 
-## Show before creation
-
-1. Write the whole description once, to `.ai/drafts/<slug>.md`. Change it later with targeted edits.
-2. Show title, status, labels, priority and the description itself in the chat. The description is longer than one
-   screen → show Problem and Goal, and a link to the file for the rest.
-3. Ask the user for approval. A correction → edit the file, show the changed lines and ask again. A change to Problem
-   or Goal can make Agent research wrong: correct it too.
-
-Several tasks at once → one message with all of them.
-
-Done when: the user approved the draft. The user can edit the file: send it as it is on disk.
-
 ## Create
 
-1. Resolve team, project, status, assignee, Product Value and Work Type. Any value ambiguous or missing → ask; never
-   silently switch.
-2. Search the team for an existing matching task (titles only) to avoid duplicates on retries.
-3. Create the issue with the description from the draft file, then delete the draft.
-4. Only with the business-questions module (`docs/agents/issue-tracker.md` «Business questions»): list the issues of
+Create the task without approval of a draft. The user reviews it after creation («Report»).
+
+1. Write the whole description once, to `.ai/drafts/<slug>.md`. Keep the file: a correction edits it.
+2. Resolve team, project, status, assignee, Product Value and Work Type in the tracker. A value does not resolve →
+   ask; never silently switch.
+3. Search the team for an existing matching task (titles only) to avoid duplicates on retries.
+4. Create the issue with the description from the draft file.
+5. Only with the business-questions module (`docs/agents/issue-tracker.md` «Business questions»): list the issues of
    its project that are not `Done`: these are themes of business questions. For each open question the new task cannot
    be finished without, record it on the task as `/business-questions` describes under «Development side».
 
@@ -129,8 +136,16 @@ project, not a development task: use `/business-questions`.
 
 ## Report
 
-Each task identifier with its clickable link, plus team, project, status, priority, assignee, Product Value and Work
-Type. With the
-business-questions module, for a new development task, also the business questions that block it.
+Show each created task. Several tasks → one message with all of them.
 
-_Last modified: 2026-12-01_
+- The task identifier and a clickable link.
+- One line: team, project, status, priority, assignee, Product Value, Work Type, and the flag when the repository uses
+  flags.
+- A description of up to three paragraphs → its text in the chat. Longer → Problem, Goal and a link to the draft file.
+- With the business-questions module, for a new development task: the business questions that block it.
+
+A correction after creation → one tracker update with only the changed field. A change to the title or description
+also edits the draft file and adds a `History` line. A change to Problem or Goal can make Agent research wrong:
+correct it too.
+
+_Last modified: 2026-12-02_

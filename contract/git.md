@@ -18,7 +18,8 @@ How commits, branches and pull requests are made. `<KEY>` is the task key from `
 - The **task branch** is named after the task folder: `.ai/tasks/<key>-<N>-<slug>/` → `<key>-<N>-<slug>` (lowercase
   key). A task whose ticket map has several parts gets one branch per part instead, `<key>-<N>-<part>`. One branch is
   one pull request. The agent pushes only these branches.
-- Getting onto the branch before the first edit: already on it → continue; on the main branch →
+- Getting onto the branch before the first edit: a `pr.md` in `.ai/tasks/*/` names a merged pull request →
+  `/close-merge-request` first; already on it → continue; on the main branch →
   `git pull --ff-only && git switch -c <branch>`; the branch exists → `git switch <branch>`; on another task's branch →
   stop and ask the user.
 
@@ -42,6 +43,11 @@ that adds the token inside its own process (the token is never printed) -->. `/m
 | reply in a thread | <!-- fill --> |
 | read its state (open, merged) | <!-- fill, e.g. `gh pr view <number> --json state` --> |
 | find the merged pull request of a branch | <!-- fill, e.g. `gh pr list --head <branch> --state merged --json number,url` --> |
+| turn on auto-merge | <!-- fill: merge after a green pipeline and delete the branch, e.g. `gh pr merge <number> --auto --merge --delete-branch`; on GitLab `PUT /merge_requests/<iid>/merge` with `merge_when_pipeline_succeeds` | none --> |
+
+Auto-merge paths: <!-- fill: the documentation paths, e.g. `docs/`, `.agents/skills/`, `AGENTS.md`, `CLAUDE.md`,
+`CONTRIBUTING.md` | none: every pull request waits for the developer -->. Fill «turn on auto-merge» only when the
+host requires a green pipeline before a merge. Otherwise the host merges at once.
 
 Title `<KEY>-N: <title from plan-human.md>`; a part's pull request adds ` — <part>`. The body ends with the footer of
 `harness.md` «Agent identity» when the harness has one. A call fails → report the pushed branch and ask the user to

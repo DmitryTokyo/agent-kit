@@ -18,6 +18,15 @@ reaches the command line or the chat.
 
 ## Open a pull request
 
+An **auto-merge pull request** meets all:
+
+- `docs/agents/git.md` «Pull requests» has the operation «turn on auto-merge» and lists auto-merge paths;
+- the risk is Low;
+- every path of `git diff --name-only <main>...HEAD` is under an auto-merge path;
+- the description has no «Before merge» section, and the map section has no open gate.
+
+The host merges it after a green pipeline. Any other pull request waits for the developer.
+
 1. Check all, stop and name the failing one:
    - the current branch is a task or part branch of `docs/agents/git.md` «Branches», never the main branch;
    - `git status --porcelain` is empty;
@@ -34,14 +43,16 @@ reaches the command line or the chat.
 4. Build the description by [description.md](description.md) «Build».
 5. Find the open pull request of the branch. One exists → update its description. None → open it into the main branch
    with the title of `git.md` «Pull requests».
-6. Record it in the task folder's `pr.md`, one line per branch; this branch's line is replaced, the others stay.
+6. An auto-merge pull request → run «turn on auto-merge». Check that the response confirms it. A failure → report it
+   and leave the merge to the developer.
+7. Record it in the task folder's `pr.md`, one line per branch; this branch's line is replaced, the others stay.
    `/close-merge-request` finds the pull request by it:
 
    ```markdown
-   - <branch>: <link> (<id>)
+   - <branch>: <link> (<id>) · auto-merge: <yes | no>
    ```
 
-7. Report the pull request link, and the gates of the map section still open on it.
+8. Report the pull request link, the auto-merge state, and the gates of the map section still open on it.
 
 ## Work through review comments
 
@@ -62,4 +73,4 @@ reaches the command line or the chat.
 5. Reply in each worked thread: `Fixed in <short sha>`, the answer, the objection, or the new ticket. The developer
    resolves threads.
 
-_Last modified: 2026-12-01_
+_Last modified: 2026-12-02_

@@ -19,7 +19,9 @@
 - Blocking uses the tracker's native «blocks» relations.
 - A task description has Problem and Goal for the developer and, below a rule, Agent research with Links and History
   (`/create-task` «Task shape»). Scope and the expected result live in `plan-human.md`.
-- Feature flags: <!-- fill: used | not used -->.
+- Feature flags: <!-- fill: used | not used -->. <!-- fill, when used: the name pattern, e.g.
+  `flag_is_<scope>_<feature>_enabled` for a Feature and `flag_is_<scope>_<what_is_fixed>_fix_enabled` for a Bug, and
+  the free-name check besides `rg -F <flag>`, e.g. a script that reads the flag on production | none -->
 - Product Value and Work Type (`CONTRIBUTING.md` «Three axes») live in <!-- fill: label groups `Product Value` and
   `Work Type` | custom fields | the Problem section, when the tracker has neither -->.
 

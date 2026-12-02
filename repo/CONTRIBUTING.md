@@ -56,7 +56,8 @@ developer how much to look at before the merge, besides the plan's manual checks
 - `Medium` — skim the diff; check locally or on production by choice.
 - `High` — read every file, check locally and on production.
 
-The agent can raise the risk, only the developer lowers it. The developer merges.
+The agent can raise the risk, only the developer lowers it. The developer merges. The exception is an auto-merge pull
+request (`/merge-request`): risk Low, documentation only. It merges itself after a green pipeline.
 
 | Example | Product Value | Work Type | Risk |
 | --- | --- | --- | --- |
@@ -116,8 +117,8 @@ Goal for the developer, Agent research below them, and its status and labels.
 
 A feature is a task in the tracker (`docs/agents/issue-tracker.md`). Its working files live in `.ai/tasks/{{key}}-N-<slug>/`.
 
-1. `/create-task` — the task in the tracker: Problem, Goal, Agent research. Created after the developer approves the
-   draft.
+1. `/create-task` — the task in the tracker: Problem, Goal, Agent research. The agent asks only the status, creates
+   the task and shows it; the developer corrects it in one phrase.
 2. `/create-plan` — classification and route («Classify a task before code»). Workflow 2 →
    `/research` first; workflow 3 → `/research`, then `/create-design` («Research and design»).
    Then the human plan `plan-human.md` and the agent plan `plan-agent.md`. An epic: research and design for the whole

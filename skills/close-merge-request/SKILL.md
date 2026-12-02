@@ -1,6 +1,6 @@
 ---
 name: close-merge-request
-description: "Close a task after the user merged its pull request: link it in the tracker task, move the task to Done and its folder to .ai/done/, update the main branch, delete the local branch. Use when the user says the PR or MR is merged, or asks to close it or the task."
+description: "Close a task after its pull request merged: link it in the tracker task, move the task to Done and its folder to .ai/done/, update the main branch, delete the local branch. Use when the user says the PR or MR is merged, or asks to close it or the task, and before the first edit when a pr.md of .ai/tasks/ names a merged pull request."
 ---
 
 # Close merge request
@@ -45,4 +45,4 @@ command line or the chat.
 9. Report per task: the key, the pull request links, what was done, the epic when one moved or finished. List
    skipped branches with the reason.
 
-_Last modified: 2026-12-01_
+_Last modified: 2026-12-02_
