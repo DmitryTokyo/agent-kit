@@ -22,7 +22,7 @@ How commits, branches and pull requests are made. `<KEY>` is the task key from `
 The agent commits as Claude, so the developer's commits and the agent's stay apart:
 
 ```bash
-git -c user.name=Claude -c user.email=noreply@anthropic.com commit -m "<message>" -m "Co-Authored-By: Claude <noreply@anthropic.com>"
+git -c user.name=Claude -c user.email=noreply@anthropic.com commit -m "<message>"
 ```
 
 ## Pull requests
@@ -30,7 +30,7 @@ git -c user.name=Claude -c user.email=noreply@anthropic.com commit -m "<message>
 GitVerse API: `https://api.gitverse.ru`, repository `AURA_PACIFIC/sales_tg_bot`, header
 `Accept: application/vnd.gitverse.object+json;version=1`, token from `$GITVERSE_TOKEN` — never print it.
 `POST /repos/AURA_PACIFIC/sales_tg_bot/pulls` with `head`, `base: master`, the title `<KEY>-N: <part>` and a body of
-the batch's tickets, one line each, ending with `🤖 Generated with [Claude Code](https://claude.com/claude-code)`.
+the batch's tickets, one line each.
 The pull request is opened under the developer's account; the agent's commits are told apart by their author.
 
 The call fails → report the pushed branch and ask the user to open the pull request.

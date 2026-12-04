@@ -41,7 +41,7 @@ A skill that needs the main agent on a tier says so; on another tier the agent s
 ## Agent identity
 
 The agent commits under its harness's name, so the developer's commits and each agent's stay apart. The mapping below
-gives the author and trailer per harness. Never strip them.
+gives the author per harness. Never strip it. Add no agent trailer: the author already names the agent.
 
 <!-- harness:claude-code -->
 ## Claude Code
@@ -57,9 +57,8 @@ gives the author and trailer per harness. Never strip them.
   `~/.agents/skills/`; a project's own skills live in `.agents/skills/`, read through the `.claude/skills` symlink.
 - agent definitions: `.claude/agents` → symlink to `../.agents/agents`; dispatch one with
   `Agent(subagent_type="<name>")`.
-- identity: `git -c user.name=Claude -c user.email=noreply@anthropic.com commit -m "<message>" -m "Co-Authored-By:
-  Claude <noreply@anthropic.com>"`. A pull request body ends with
-  `🤖 Generated with [Claude Code](https://claude.com/claude-code)`.
+- identity: `git -c user.name=Claude -c user.email=noreply@anthropic.com commit -m "<message>"`. The author already
+  names the agent: no `Co-Authored-By` trailer, no "Generated with" line in a pull request body.
 - permissions: `.claude/settings.json`.
 <!-- /harness:claude-code -->
 
@@ -76,7 +75,7 @@ gives the author and trailer per harness. Never strip them.
   skills: the user loads one by `@<name>` in the prompt. OpenCode reads shared skills from `~/.agents/skills/` and the
   project's from `.agents/skills/`; two skills of one ID: the one from `.agents/skills/` wins over `.claude/skills/`.
   The skill's file list may come back empty through a symlink: read a neighbouring file by its path.
-- identity: <!-- fill: author and trailer, e.g. `git -c user.name=OpenCode -c user.email=<email> commit ...` -->.
+- identity: <!-- fill: author, e.g. `git -c user.name=OpenCode -c user.email=<email> commit ...` -->.
 - agent definitions: `.opencode/agents/<id>.md` or `~/.config/opencode/agents/<id>.md` with `mode: subagent`; its
   `model: provider/model` pins the tier, without it the subagent inherits the caller's model. Dispatch by
   `subagent({agent: "<id>", ...})`. <!-- fill: the project's definitions, or «none» -->.
@@ -96,7 +95,7 @@ Codex reads `AGENTS.md` natively and the skills in `~/.agents/skills/` (shared) 
 - tiers: <!-- fill: the model of each tier; `agents.default_subagent_model` in `.codex/config.toml` sets the default -->.
 - ask the user: the plain message.
 - invoke a skill: `$<name>`; `/<name>` in a skill is `$<name>`.
-- identity: <!-- fill: author and trailer, e.g. `git -c user.name=Codex -c user.email=<email> commit ...` -->.
+- identity: <!-- fill: author, e.g. `git -c user.name=Codex -c user.email=<email> commit ...` -->.
 - agent definitions: <!-- fill: where Codex reads them, or «none» -->.
 - permissions: `.codex/rules/default.rules`, denies as `prefix_rule(pattern = [...], decision = "forbidden")`; it
   loads only when the project's `.codex/` is trusted.
