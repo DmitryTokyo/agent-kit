@@ -53,7 +53,6 @@ A module is an optional part of the kit, off unless you take it:
 
 - `business-questions` — business question themes in the tracker and the rule «a task isn't closed until the answers
   are in». Not needed for personal projects.
-- `codegraph` — the «Code search» section of `AGENTS.md`; offered only when the project has `.codegraph/`.
 
 ### A stack without a pack
 

@@ -36,9 +36,9 @@ Task to prepare context for:
 Find all code relevant to this task and return a COMPACT summary. Explore and report only: the
 caller implements from your report, so what you leave out, the caller does not know.
 
-1. Locate relevant code. With CodeGraph indexed (`.codegraph/` in the repo root): `codegraph explore <task words>` for the area, `codegraph callers <symbol>` and `codegraph impact <symbol>` for each symbol the task changes. Without it, or for texts in `docs/` and string literals → grep.
-2. Read only the parts needed for this task.
-3. For every symbol the task changes (function, method, class, model field, callback data, UI text key), list every usage: `codegraph callers` for code symbols when indexed, grep for string literals and `docs/`.
+1. Locate relevant code with `rg`: `rg -l '<task words>'` for the area, `rg -n '<symbol>'` for each symbol the task changes, then read the files it names. Texts in `docs/` and string literals are searched the same way.
+2. Read only the parts needed for this task, and read a whole function or class at a hit: the matching line alone does not show the guards and defaults.
+3. For every symbol the task changes (function, method, class, model field, callback data, UI text key), list every usage: `rg -n '<symbol>'` for code symbols, string literals and `docs/`.
 4. Return the output below.
 
 Done when every symbol from step 3 has its usages listed, or is named under "Not found / unsure".
@@ -75,4 +75,4 @@ Snippets only, no full file dumps, no unrelated imports. Omit files with no rele
 State as fact only what you read in the code; everything else goes under "Not found / unsure".
 ````
 
-_Last modified: 2026-11-05_
+_Last modified: 2026-12-08_

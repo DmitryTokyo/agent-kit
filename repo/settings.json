@@ -10,16 +10,7 @@
       "Bash(git status*)",
       "Bash(git diff*)",
       "Bash(git show*)",
-      "mcp__codegraph",
-      "Bash(codegraph query*)",
-      "Bash(codegraph explore*)",
-      "Bash(codegraph node*)",
-      "Bash(codegraph callers*)",
-      "Bash(codegraph callees*)",
-      "Bash(codegraph impact*)",
-      "Bash(codegraph affected*)",
-      "Bash(codegraph status*)",
-      "Bash(codegraph sync*)"
+      "Bash(rg*)"
     ],
     "deny": [
       "Bash(git push origin {{main}}*)",

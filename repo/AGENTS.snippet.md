@@ -18,19 +18,9 @@ When I ask you to fix or extend a skill, a rule, `AGENTS.md`, `CLAUDE.md`, `CONT
 
 Task chain and code review: `CONTRIBUTING.md` «Feature workflow» and «Code review». Pushes, pull requests and the developer's review comments go through `/merge-request`; a merged pull request goes through `/close-merge-request`.
 
-<!-- module:codegraph -->
 ### Code search
 
-CodeGraph indexes the Python code. A structural question goes to it, by its MCP tools when the `codegraph` server is connected, by the CLI otherwise:
-
-- who calls a symbol → `codegraph callers <symbol>`
-- what a change to a symbol reaches → `codegraph impact <symbol>`
-- which tests cover changed files → `codegraph affected <files> -q`
-- one symbol with its source and call trail → `codegraph node <name>`
-- an unfamiliar area, full sources included (about 20 KB per call) → `codegraph explore <words>`, inside `/recon`
-
-The CLI reads the index as of the last `codegraph sync`; run it after editing files. Text outside Python code — `docs/`, skills, string literals in tests — goes to grep.
-<!-- /module:codegraph -->
+Search with `rg`: `rg -l '<words>'` names the files of an area, `rg -n '<symbol>'` names every use of a symbol. Text outside code — `docs/`, skills, string literals in tests — is searched the same way. Read the whole function or class at a hit before editing it: a call site alone does not show the guards and defaults.
 
 ### Issue tracker
 
