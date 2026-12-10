@@ -10,6 +10,8 @@ A line stays only when an agent in an ordinary session does something wrong with
 catch the agent in time:
 
 - the language of the chat;
+- the repository settings, when the workflow keeps them here: the mode, the task prefix, the languages, the size
+  limits. A fact that already has a place in `docs/agents/*` stays there;
 - the project in one to three lines: what it does, and a fact that changes the code everywhere (one currency, no
   frontend framework);
 - a hard prohibition that applies to every session: never push the main branch, a secret stays in its script;
