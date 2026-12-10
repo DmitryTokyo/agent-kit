@@ -31,7 +31,14 @@ Every call to the host is an operation of `docs/agents/git.md` «Pull requests»
 
    ## Check locally
 
-   1. <step → expected result>
+   **Setup**
+
+   1. <command or action of the developer: what to start, what to put where>
+   - Agent did: <what the agent prepared itself, e.g. «created 4 test products with photos»>
+
+   **Checks**
+
+   1. <screen → action → expected result>
 
    ## After merge
 
@@ -54,7 +61,14 @@ Every call to the host is an operation of `docs/agents/git.md` «Pull requests»
      exact command, a variable, a setting. None → omit the section.
    - **Check locally** — the part's `manual` checks at any risk, and the main paths when risk is High. None → omit the
      section. `docs/agents/product.md` «Checks» says `Users: live` → omit the section and write these checks into
-     the task folder's `local-check.md` (step 5): the pull request holds only what runs on production.
+     the task folder's `local-check.md` (step 5): the pull request holds only what runs on production. The developer
+     walks it from a clean start, without other sources:
+     - «Setup» lists every step before the first check, in order: servers, a tunnel, settings, data. Give the exact
+       command and where to put each value. A step from `README.md` → link its section, do not copy it.
+     - Do each setup step you can do yourself before the push, such as test data in the local database. List it under
+       «Agent did». Nothing done → omit the line.
+     - «Checks» — one step per action, in the format of `docs/agents/product.md` «Checks», with the exact place to
+       click and the values to enter.
    - **Check steps** in `Check locally` and `After merge` are the minimum: one step per consequence that
      `plan-human.md` `Checks` names, flag off first, then flag on. One step changes every field it needs, saves once
      and reads the result once. Name the actor and the record by id. Start from the data as it is now: a repair of
@@ -81,7 +95,8 @@ Every call to the host is an operation of `docs/agents/git.md` «Pull requests»
 
    ## Setup
 
-   1. <how to bring the app into the state: data, flag, setting, command → what you see>
+   1. <command or action of the developer: what to start, what to put where>
+   - Agent did: <what the agent prepared itself>
 
    ## Checks
 
@@ -92,8 +107,7 @@ Every call to the host is an operation of `docs/agents/git.md` «Pull requests»
    1. <failure to cause → how: the function to comment out, the remote response to replace → expected behaviour>
    ```
 
-   - **Setup** — everything a check needs before its first step, in the order of execution. Records by id.
-   - **Checks** — the cases of `Check locally`, by the same rules for check steps.
+   - **Setup** and **Checks** — by the rules of `Check locally`.
    - **Break it** — the edge cases of the diff that only a local run can cause safely: a remote service returns an
      error, an empty answer or a timeout, a step fails halfway. Name the exact place to change and say to revert it
      after the check. No such case → omit the section.
