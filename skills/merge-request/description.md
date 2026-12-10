@@ -54,6 +54,10 @@ Every call to the host is an operation of `docs/agents/git.md` «Pull requests»
      exact command, a variable, a setting. None → omit the section.
    - **Check locally** — the part's `manual` checks at any risk, and the main paths when risk is High. None → omit the
      section.
+   - **Check steps** in `Check locally` and `After merge` are the minimum: one step per consequence that
+     `plan-human.md` `Checks` names, flag off first, then flag on. One step changes every field it needs, saves once
+     and reads the result once. Name the actor and the record by id. Start from the data as it is now: a repair of
+     data or a rare case gets a step only when the plan names it.
    - **After merge** — everything done by hand after the merge, in the order of execution: the flag, a periodic task,
      a script or data fix, a setup step, then the checks on production. Nothing → `Nothing to do.`
    - **Decisions** — answers the developer gave outside the plan, and departures from the plan's «Result» and «Checks»

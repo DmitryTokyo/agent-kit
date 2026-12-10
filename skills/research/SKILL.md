@@ -48,8 +48,9 @@ here, else classify now. Workflow 1 needs no research: say so and hand over to `
 3. **As-is diagrams.** A structure that is easier to see than to read (models and their links, a chain of calls, a
    status flow) → draw it as it is now, per `~/.agents/skills/create-design/diagrams.md`. Optional.
 4. **Write `research.md`** in the format below.
-5. **Check the route.** A finding shows that behaviour, a mechanism, a contract or an interaction has to be defined →
-   workflow 3: name the finding and ask the user (`docs/agents/harness.md` «Actions») to confirm the switch.
+5. **Check the route** by `CONTRIBUTING.md` «Route». A finding shows a new subsystem → workflow 3: name the finding
+   and ask the user (`docs/agents/harness.md` «Actions») to confirm the switch. One or two new parts on an existing
+   pattern, at most one fork → workflow 2 holds: list them in «Decisions left» for the plan's «Decisions».
 6. **Done check.** Read the document as the next stage will: every question the plan or design needs answered is a
    confirmed finding or an open question with who answers it. A gap the code or the sources settle → go back to
    step 2 for it. Questions meant for the design may stay open.
@@ -72,7 +73,7 @@ Question: <what the research answers, one sentence>
 
 - <what is established>
 - Decisions left: <what the plan or design has to decide>
-- Route: <workflow 2 holds | workflow 3 — the behaviour, mechanism, contract or interaction to define>
+- Route: <workflow 2 holds — the new parts, if any | workflow 3 — the new subsystem and its interacting parts>
 - Critical risks: <risk → consequence>
 
 ## Requirements
@@ -111,4 +112,4 @@ Hypotheses:
 Bullets + `file:line`, not an essay. English; UI texts verbatim; wrap at 120 characters, code blocks, tables and URLs
 unbroken. The chat with the user stays in the user's language.
 
-_Last modified: 2026-11-08_
+_Last modified: 2026-12-10_

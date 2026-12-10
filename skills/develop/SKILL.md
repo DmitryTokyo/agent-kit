@@ -100,5 +100,7 @@ A task with a plan, also:
 6. The task folder has `integration.md` → `/integration-test`.
 7. The worktree stays uncommitted: the next step is `/git-commit-message`. A batch then waits for a review by another
    model, which the developer starts.
+8. Risk High → the final report ends with one line: the local check comes before the merge and the production check
+   after it, both as steps in the pull request description that `/merge-request` writes.
 
-_Last modified: 2026-12-01_
+_Last modified: 2026-12-10_

@@ -81,12 +81,15 @@ request (`/merge-request`): risk Low, documentation only. It merges itself after
 | Workflow | When | Work |
 | --- | --- | --- |
 | 1. Known local solution | Pattern or cause confirmed, boundaries clear, no new rules or interactions | plan → change → checks → review |
-| 2. Research and plan | Behaviour is clear; affected places or consequences are not | research → plan → change → checks → review |
-| 3. Research, design and plan | Behaviour, a mechanism, a contract or an interaction has to be defined | research → design → plan → change → checks → review |
+| 2. Research and plan | Affected places or consequences are unknown. New parts, if any, are one or two (a model, a page, an endpoint) on an existing pattern, with at most one fork | research → plan with «Decisions» → change → checks → review |
+| 3. Research, design and plan | A new subsystem: several new parts that interact with each other or with an outside system (an external API, an async flow, a state machine), and two or more approaches whose trade-off the developer picks | research → design → plan → change → checks → review |
+
+Between 2 and 3: the solution fits in one paragraph and one model → workflow 2. Its explanation needs an interaction
+diagram → workflow 3.
 
 Check depth follows risk, not the size of the change. A new dependency, a pattern that does not fit, or rising risk
-sends the task back to route selection. Research that shows behaviour, a mechanism, a contract or an interaction has
-to be defined proposes a switch from workflow 2 to 3; the developer confirms. An approved design that proves wrong
+sends the task back to route selection. Research that finds a new subsystem proposes a switch from workflow 2 to 3; the
+developer confirms. An approved design that proves wrong
 sends the work back to design.
 
 Delivery: workflow 1 lands as commits without ticket files; workflows 2 and 3 may split into tickets. An initiative
@@ -98,7 +101,8 @@ research, one design and a roadmap of tasks, each task with its own plan.
 Workflows 2 and 3 start with `/research`: enough confirmed information for the next stage, in `research.md`.
 In workflow 3 it opens with `/brainstorm` — an open interview about what the developer wants and why. Then
 `/create-design` agrees how the system should work: the developer picks an approach, `/grill-one` grills
-the draft on the concrete decisions, and the developer approves `design.md` before any plan. Diagrams (ERD,
+the draft on the concrete decisions, and the developer approves the design before any plan. The design is two
+files: `design.md` in English for agents and `design-human.md` in the task language for the developer. Diagrams (ERD,
 Sequence, State Machine, Data Flow, C4) are Mermaid inside the documents, drawn when they help.
 
 The local documents are the working copy; each approved version is also copied to the tracker

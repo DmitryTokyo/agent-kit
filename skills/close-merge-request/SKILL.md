@@ -13,7 +13,8 @@ An older task has `plan.md` and `agent.md`: read them as `plan-human.md` and `pl
 host is an operation of `docs/agents/git.md` «Pull requests», run as that table says. A token never reaches the
 command line or the chat.
 
-1. `git status --porcelain` is not empty → stop and name the changes.
+1. `git status --porcelain` is not empty → stop and name the changes. The current branch is `<key>-0-*` → a small
+   edit with no task or folder: find its merged pull request, then do step 7 only.
 2. Pick the branches:
    - the current branch is a task or part branch of `docs/agents/git.md` «Branches» → this branch, its task folder
      `.ai/tasks/<key>-N-*/`;
@@ -28,9 +29,16 @@ command line or the chat.
    `Links` section (no section → add one at the end, before `History`), the rest unchanged. The task is **finished** when it has no
    ticket map, or every section of the map has its branch merged → move it to the Done status of
    `issue-tracker.md` «Conventions».
-7. `git switch <main> && git pull --ff-only`, then `git branch -D <branch>` for each merged branch that exists locally:
-   after a squash or rebase merge git does not see it as merged, the host's state above is the check. A remote branch
-   still on the host stays; name it in the report.
+7. `git switch <main> && git pull --ff-only`. For each merged branch that exists locally, delete it only when the main
+   branch holds all of it. After a squash or rebase merge, `git log <main>..<branch>` lists every commit and proves
+   nothing. Compare the files that the branch changed:
+
+   ```bash
+   git diff --quiet <main> <branch> -- $(git diff --name-only $(git merge-base <main> <branch>) <branch>)
+   ```
+
+   It passes → `git branch -D <branch>`. It fails → keep the branch, and name the differing files and the commits of
+   `git log --oneline <main>..<branch>` in the report. A remote branch still on the host stays; name it in the report.
 8. A finished task → `mkdir -p .ai/done && mv .ai/tasks/<folder> .ai/done/`. Its `plan-human.md` names an
    `Epic: <epic-slug>` → move the epic's link to the folder along with it:
 
@@ -45,4 +53,4 @@ command line or the chat.
 9. Report per task: the key, the pull request links, what was done, the epic when one moved or finished. List
    skipped branches with the reason.
 
-_Last modified: 2026-12-02_
+_Last modified: 2026-12-10_

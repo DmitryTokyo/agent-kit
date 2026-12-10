@@ -1,6 +1,6 @@
 ---
 name: edit-docs
-description: Edit skills, rules, AGENTS.md, CLAUDE.md, CONTRIBUTING.md or docs/ — files that are not application code — with a task folder, a short plan and one commit, no research or agent plan. Use when the user asks to fix, tweak or extend a skill, a rule or documentation.
+description: Edit skills, rules, AGENTS.md, CLAUDE.md, CONTRIBUTING.md or docs/ — files that are not application code — with a task folder, a short plan and one commit, or a small edit with no task. Use when the user asks to fix, tweak or extend a skill, a rule or documentation, or to check that AGENTS.md is not bloated.
 ---
 
 # Edit docs
@@ -11,6 +11,18 @@ A light path for changes to instructions and documentation. The plan is two to f
 recon. Application code, tests and migrations are out of scope: use `/develop`.
 
 `<KEY>` is the task key of `docs/agents/issue-tracker.md` «Tracker»; `<key>` is its lowercase form.
+
+## Small edit
+
+A small edit is a fix of a skill, a rule or a prompt. It has no task, folder or plan. Its key is `<KEY>-0`:
+
+1. Already on a `<key>-0-*` branch → continue. Else stash the edits, switch to the main branch, run
+   `git pull --ff-only`, create `<key>-0-<short-kebab-slug>`, and pop the stash.
+2. Edit the files by step 4 «Edit».
+3. Commit through `/git-commit-message` with the prefix `<KEY>-0:`.
+4. Push and open the pull request through `/merge-request`.
+
+A serious change, such as a new skill or a changed workflow, gets its own task by the steps below.
 
 ## 1. Task
 
@@ -62,6 +74,8 @@ Done when: `plan-human.md` lists every file the change touches.
 - Touch only the files in `plan-human.md` `Boundaries`. A new file or a wider change → add it there and tell the user.
 - Skill, rule, `AGENTS.md` or `CLAUDE.md` → follow `/writing-for-agents`; ask the user to invoke it if it is not
   loaded.
+- `AGENTS.md` or `CLAUDE.md` → also check the edit by [agents-md.md](agents-md.md). The user asks to check one, with no
+  edit → run its «Full check» and stop.
 - Update `_Last modified:_` in a skill that has the line.
 
 Done when: every change in `plan-human.md` is applied.
@@ -73,4 +87,4 @@ Show `git diff --stat`, then commit through `/git-commit-message`. The first pus
 
 Done when: the commit exists.
 
-_Last modified: 2026-12-01_
+_Last modified: 2026-12-10_

@@ -18,10 +18,24 @@ How commits, branches and pull requests are made. `<KEY>` is the task key from `
 - The **task branch** is named after the task folder: `.ai/tasks/<key>-<N>-<slug>/` → `<key>-<N>-<slug>` (lowercase
   key). A task whose ticket map has several parts gets one branch per part instead, `<key>-<N>-<part>`. One branch is
   one pull request. The agent pushes only these branches.
+- A **small-edit branch** `<key>-0-<slug>` holds a small edit of docs with no task or folder (`/edit-docs` «Small
+  edit»). Its commits use the key `<KEY>-0`.
 - Getting onto the branch before the first edit: a `pr.md` in `.ai/tasks/*/` names a merged pull request →
   `/close-merge-request` first; already on it → continue; on the main branch →
   `git pull --ff-only && git switch -c <branch>`; the branch exists → `git switch <branch>`; on another task's branch →
   stop and ask the user.
+
+## Worktrees
+
+Work on the task that this session develops stays in the current checkout. A new worktree is a separate checkout for
+parallel work: `git worktree add`, a harness worktree, or a session or subagent started in its own worktree.
+
+- Before you create one, read `Worktree:` in `plan-human.md` of each task open in `git worktree list`. `alone`, or a
+  branch diff against the main branch over 200 lines → stay in the current checkout and name the blocking branch.
+- Every new worktree needs the user's yes, asked right before you create it. The question names the task, your pick
+  (a worktree or the current checkout) and why this work runs in parallel. No yes → work in the current checkout.
+- <!-- fill: the setup a new worktree needs before the first command, e.g. «ask the user to run `direnv allow` in it»
+  | none -->
 
 ## Agent identity
 

@@ -27,6 +27,15 @@ An **auto-merge pull request** meets all:
 
 The host merges it after a green pipeline. Any other pull request waits for the developer.
 
+A **small-edit pull request** comes from a `<key>-0-*` branch: a small edit with no task, folder or plan (`/edit-docs`
+«Small edit»). Its paths qualify → it is an auto-merge pull request without `plan-human.md`. Run steps 1, 3, 5, 6 and
+8 with these changes:
+
+- step 1 skips the risk check;
+- step 5 uses the title `<KEY>-0: <summary>` and a description of one to three lines on what changes, with no task
+  link;
+- step 8 reports in the chat; there is no `pr.md`.
+
 1. Check all, stop and name the failing one:
    - the current branch is a task or part branch of `docs/agents/git.md` «Branches», never the main branch;
    - `git status --porcelain` is empty;
@@ -73,4 +82,4 @@ The host merges it after a green pipeline. Any other pull request waits for the 
 5. Reply in each worked thread: `Fixed in <short sha>`, the answer, the objection, or the new ticket. The developer
    resolves threads.
 
-_Last modified: 2026-12-02_
+_Last modified: 2026-12-10_

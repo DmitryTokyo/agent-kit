@@ -1,6 +1,6 @@
 ---
 name: create-design
-description: Write design.md for a workflow 3 task or an epic from its research.md — architecture, behaviour, contracts, interactions, boundaries and risks, with diagrams — and get the developer's approval before any plan. Use when the user asks for a design or architecture, or when /research hands over a workflow 3 task.
+description: Write design.md for a workflow 3 task or an epic from its research.md — architecture, behaviour, contracts, interactions, boundaries and risks, with diagrams — plus design-human.md for the developer, and get the developer's approval before any plan. Use when the user asks for a design or architecture, or when /research hands over a workflow 3 task.
 ---
 
 # Create design
@@ -15,9 +15,15 @@ names the checks.
 
 ## Where it lives
 
-`design.md` next to `research.md`: the task folder `.ai/tasks/<key>-N-*/` or the epic folder
-`.ai/epics/<epic-slug>/`. A large diagram goes to `design/<name>.md` beside it, linked from the document. No
-`research.md` → stop and hand over to `/research`.
+Two files next to `research.md`, in the task folder `.ai/tasks/<key>-N-*/` or the epic folder `.ai/epics/<epic-slug>/`,
+like `plan-agent.md` and `plan-human.md`:
+
+- `design.md` — English, for agents: every technical decision. The plan and every later skill read it.
+- `design-human.md` — the task language of `docs/agents/issue-tracker.md` «Conventions», for the developer: the
+  decisions they judge, explained.
+
+A large diagram goes to `design/<name>.md` beside them, linked from the document. No `research.md` → stop and hand
+over to `/research`.
 
 ## Sources
 
@@ -32,7 +38,9 @@ names the checks.
    the requirements rule out. Ask the user (`docs/agents/harness.md` «Actions») in a message of its own: the two or
    three that remain, each concrete enough to picture in this codebase, with its trade-offs, and your pick with the
    reason. Mark the simplest one that meets every requirement; a pick that is not it names the reason. One
-   sensible way only → say so and why the others don't fit. Done when the developer picked one.
+   sensible way only and no new subsystem (`CONTRIBUTING.md` «Route») → the task is workflow 2: name the reason, ask
+   the user to confirm the switch and hand over to `/create-plan`, which puts the decisions into «Decisions». Done
+   when the developer picked one approach or confirmed the switch.
 2. **Draft** `design.md` in the format below, from research and the chosen approach. Every decision a builder would
    otherwise guess is in it, or listed in «Open questions». Write the problem to solve; name a tool only when the
    standard means do not solve it. List each addition, as `~/.agents/skills/create-plan/SKILL.md` «Beyond the minimum»
@@ -55,15 +63,18 @@ names the checks.
      most important first.
    Done when a run reports no question for the developer, each removable item
    is removed with proof or kept, and each question of every run is closed.
-6. **Approve.** Ask the user with the summary and «Beyond the minimum» sections in full, the list of `(agent's call)`
-   decisions, each removal with its proof, each question closed as «does not arise», and the path.
-   Iterate until the developer approves. A significant open question that blocks the plan → back to
-   `/research` or the conversation, not into the plan.
-7. Copy the document to the tracker (`docs/agents/issue-tracker.md` «Document copies»).
-8. Hand over the path and the next skill: a task → `/create-plan`; an epic → `/to-tasks`.
+6. **Developer version.** Write `design-human.md` from the finished `design.md`, in the format below. Done when every
+   decision, approach, risk, addition, `(agent's call)` and open question of `design.md` has its line there.
+7. **Approve.** Ask the user with the path to `design-human.md`, each removal with its proof and each question closed
+   as «does not arise». Iterate until the developer approves. A change goes into `design.md` first, then into
+   `design-human.md`. A significant open question that blocks the plan → back to `/research` or the conversation,
+   not into the plan.
+8. Copy `design.md` to the tracker (`docs/agents/issue-tracker.md` «Document copies»).
+9. Hand over the path and the next skill: a task → `/create-plan`; an epic → `/to-tasks`.
 
 A design changed after approval (the plan hit a stop condition, the architecture proved wrong): rewrite the affected
-sections, raise `Version`, ask the user with the changed lines, then copy the new version to the tracker.
+sections of both files, raise `Version`, ask the user with the changed lines of `design-human.md`, then copy the new
+version to the tracker.
 
 ## design.md
 
@@ -126,4 +137,56 @@ Version: <N>
 English; UI texts verbatim; wrap at 120 characters, code blocks, tables and URLs unbroken. The chat with the user
 stays in the user's language.
 
-_Last modified: 2026-11-30_
+## design-human.md
+
+The developer reads only this file to judge the design. It explains: each decision says what changes for an actor or
+the system, why this way, and what the other way would cost. Its source of truth is `design.md`: every line here
+retells a line there. Sections that do not apply are dropped, the order stays.
+
+```markdown
+# <KEY>-N: Design
+
+Task: <tracker link>
+Agent version: design.md
+Version: <N, as in design.md>
+
+## What changes
+
+<for the actor and for the system, two to four sentences>
+
+## How it works
+
+<the path of a request or of data, step by step, in plain words; a diagram of design.md when it helps>
+
+## Decisions
+
+- <decision> — <why this way; what is wrong with the other way>
+
+## Approaches
+
+- <approach> picked over <others> — <what decided>
+
+## Risks and limits
+
+- <what breaks and when> — <what the system does>
+
+## Beyond the minimum
+
+- <addition> — <what fails now; why the simple way is not enough; what happens without it>
+
+## Agent's calls
+
+- <a decision marked (agent's call) in design.md>
+
+## Open questions
+
+- <question> — <who answers it, before which stage>
+```
+
+- Write in the task language of `docs/agents/issue-tracker.md` «Conventions». Headings, code names and paths stay
+  English.
+- A code name is a label beside its meaning. Explain each term once, where it first appears.
+- `file:line`, field lists and request shapes stay in `design.md`.
+- UI texts verbatim; wrap at 120 characters.
+
+_Last modified: 2026-12-10_

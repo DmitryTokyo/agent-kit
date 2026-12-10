@@ -28,7 +28,8 @@
 ## Working files
 
 `.ai/` is gitignored: edit and move files in it freely. A task's working files live in
-`.ai/tasks/<key>-N-<slug>/`: `research.md`, `design.md` (workflow 3, with large diagrams in `design/`), `plan-human.md`
+`.ai/tasks/<key>-N-<slug>/`: `research.md`, `design.md` and `design-human.md` (workflow 3, with large diagrams in
+`design/`), `plan-human.md`
 (the human plan), `plan-agent.md` (the agent plan), `notes.md`, `tickets/` (a ticket is one commit, `00-map.md`
 is the batches and their progress), `reviews/` (the agent review rounds, per batch or for the whole task), `pr.md`
 (the pull request of each branch). A finished task's folder moves to `.ai/done/`.
@@ -37,6 +38,18 @@ An epic's working files live in `.ai/epics/<epic-slug>/`: `research.md`, `design
 their order) and `tasks/` — a symlink per started task to its folder in `.ai/tasks/` or `.ai/done/`. A task
 gets its folder when its work starts, so `.ai/tasks/` holds only the work in progress. A finished epic moves to
 `.ai/done/epics/`.
+
+A task folder keeps the other files of the task in two folders:
+
+- `scripts/` — only the scripts the developer runs. Name each `<NN>-<local|local-prod>-<slug>.<ext>`: `NN` is the run
+  order, `local` runs only locally, `local-prod` runs locally first, then on production. Keep one file per script and
+  change it in place.
+- `temporary/` — every other file the agent writes: its own check scripts, drafts, downloaded data, request payloads,
+  logs.
+
+With no task folder, these files go to `.ai/tmp/`, each name prefixed with `<key>-<N>-` once the task is known.
+Create a task folder → move its `.ai/tmp/<key>-<N>-*` files into it. Write nothing to `/tmp`, the harness temp path or
+a new folder at the repository root.
 
 `.ai/drafts/` holds task drafts until the task is created. `.ai/reviews/` holds reviews of work without a task.
 
@@ -61,8 +74,8 @@ Changed: <one line: what this version changed; «first version» for v1>
 <the document in full>
 ```
 
-`research.md`, `design.md`, `plan-human.md` and `roadmap.md` are copied; `plan-agent.md`, `notes.md`, tickets and reviews are
-not. An epic not yet created in the tracker → its copies wait for `/to-tasks`. «none» → skip the step.
+`research.md`, `design.md`, `plan-human.md` and `roadmap.md` are copied; `design-human.md`, `plan-agent.md`,
+`notes.md`, tickets and reviews are not. An epic not yet created in the tracker → its copies wait for `/to-tasks`. «none» → skip the step.
 
 ## When a skill says "publish to the tracker"
 

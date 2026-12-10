@@ -14,6 +14,9 @@ approves. Only a task branch that is already pushed gets pushed (step 7).
 
 ## 1. Get the task number
 
+Branch `<key>-0-*` → the key is `<KEY>-0`, a small edit with no task (`/edit-docs` «Small edit»). Skip the rest of
+this step.
+
 An `<KEY>-<number>` already in the conversation (any case: `<KEY>-5`, `<key>-5`) → use it, skip this step.
 
 Otherwise collect candidates from `git log -20 --oneline`, `git branch --show-current`, and `.ai/tasks/<key>-*` folder names. Ask the user (`docs/agents/harness.md` «Actions») for the task number, a short single choice:
@@ -81,7 +84,7 @@ One `git add` + `git commit` pair per chunk; nothing staged before step 5. Repor
 
 Only a task or part branch of `docs/agents/git.md` «Branches», never the main branch.
 `git rev-parse @{upstream}` fails → the branch was never pushed: stop here; its first push and pull request go through
-`/merge-request`. It resolves → note that sha, `git push`, then refresh the pull request description by
-`~/.agents/skills/merge-request/description.md` «Refresh after a push» with the noted sha.
+`/merge-request`. It resolves → note that sha, `git push`, then, except on a `<key>-0-*` branch, refresh the pull
+request description by `~/.agents/skills/merge-request/description.md` «Refresh after a push» with the noted sha.
 
-_Last modified: 2026-11-11_
+_Last modified: 2026-12-10_

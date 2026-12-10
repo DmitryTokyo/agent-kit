@@ -29,7 +29,7 @@ installed.
 | `integration-test` | writes one integration test: a real request through the whole path, the stored state asserted | `harness`, `stack`, `testing` |
 | `git-commit-message` | splits changes into commits, proposes messages, commits on your yes, pushes a branch already pushed | `harness`, `git`, `issue-tracker` |
 | `create-task` | files a task in the tracker | `harness`, `issue-tracker`, `product` |
-| `edit-docs` | light path for editing skills, rules and docs: task folder, short plan, one commit | `harness`, `git`, `issue-tracker` |
+| `edit-docs` | light path for editing skills, rules and docs: task folder, short plan, one commit; a small edit with no task; the `AGENTS.md` size check | `harness`, `git`, `issue-tracker` |
 | `review-diff` | reviews a diff on two axes: the project's rules and the task's plan; a fix that needs an addition waits for your yes | most of them |
 | `triage-review` | checks each finding of a finished review, shows what to decide, fix and leave; changes no code before your answer | `harness`, `issue-tracker` |
 
@@ -98,6 +98,30 @@ A repository edit good for every project goes back to the kit: change `skills/<n
 ## Releases
 
 Newest first.
+
+### Unreleased — short AGENTS.md, skills split into files, workflow 2/3 boundary
+- **AGENTS.md:** `repo/AGENTS.snippet.md` keeps only the rules for picking between skills, hard prohibitions and
+  pointers. `edit-docs/agents-md.md` is the size check for `AGENTS.md` and `CLAUDE.md`: what stays, where the rest
+  goes, a budget of 120 lines.
+- **Routing:** `create-plan` keeps the full plan, `plan-agent.md` and the builder check in `full-plan.md`, the
+  integration spec in `integration-spec.md`. `review-diff` keeps the axis texts in `axes.md` and the review file
+  formats in `review-file.md`.
+- **Route:** workflow 3 is a new subsystem. One or two new parts on an existing pattern stay in workflow 2, with a
+  «Decisions» section in the plan. `research` and `create-design` can switch a task back to workflow 2.
+- **Design:** `create-design` also writes `design-human.md` in the task language for the developer, who approves it.
+- **Review:** layers and module boundaries on the Standards axis; with feature flags, «flag off is the old path» on
+  the Spec axis.
+- **Task and PR:** `create-task` picks a flag by the effect on users, not by Work Type. Check steps in the PR
+  description are the minimum.
+- **Close:** a local branch is deleted only when the main branch holds every file it changed.
+- **Small edit:** `edit-docs` takes a fix of a skill or a rule on a `<key>-0-*` branch with no task, through an
+  auto-merge pull request.
+- **Plan:** `Worktree: alone | shared` in both sizes; `git.md` «Worktrees» reads it.
+- **Contract:** `git.md` (small-edit branch, «Worktrees»), `issue-tracker.md` (`design-human.md`, `scripts/` and
+  `temporary/` in a task folder, `.ai/tmp/`), `product.md` (test data, external actions), `repo/CONTRIBUTING.md`
+  («Route»), `repo/AGENTS.snippet.md`.
+- **To update a project:** carry the contract changes, cut the project's `AGENTS.md` by `edit-docs/agents-md.md`,
+  and rename nothing: `design.md` keeps its name.
 
 ### Unreleased — task and pull request for a person first, review triage, risk in every plan
 Fresh rules, on trial since 2026-12-01: not proven on real tasks yet.

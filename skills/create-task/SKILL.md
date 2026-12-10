@@ -37,16 +37,19 @@ Pick the other fields yourself. The user sees them after creation («Report») a
 Only when `docs/agents/issue-tracker.md` «Conventions» says `Feature flags: used`. Otherwise skip this section and
 write no flag line.
 
-A flag name or «no flag» from the user wins. Otherwise pick the flag by Work Type:
+A flag name or «no flag» from the user wins. Otherwise pick the flag by the effect on users, whatever the Work Type:
 
-- `Feature`, `Bug` → a flag.
-- Any other type → `none`.
+- The change alters what runs in production for users: queries, filters, business logic, entry points, templates,
+  background tasks. A refactoring counts → a flag.
+- The change does not reach users at runtime: documentation, comments, skills, agent hooks, CI, manifests and config
+  data, a new or updated library, tests only → `none`.
+- Unsure → a flag.
 
 Name the flag by what the task does, in the words of its Goal. Use the name pattern of «Conventions». The name is
 free when `rg -F <flag>` finds nothing in the repository. «Conventions» names another free-name check → it passes too.
 The name is taken → pick another name and check it again.
 
-Done when: `Decisions` holds `Feature flag: <free name>` or `Feature flag: none — <Work Type>`.
+Done when: `Decisions` holds `Feature flag: <free name>` or `Feature flag: none — <why users are not touched>`.
 
 ## Task shape
 
@@ -148,4 +151,4 @@ A correction after creation → one tracker update with only the changed field. 
 also edits the draft file and adds a `History` line. A change to Problem or Goal can make Agent research wrong:
 correct it too.
 
-_Last modified: 2026-12-02_
+_Last modified: 2026-12-10_
