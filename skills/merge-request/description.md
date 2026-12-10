@@ -53,7 +53,8 @@ Every call to the host is an operation of `docs/agents/git.md` «Pull requests»
    - **Before merge** — what must be done by hand first, in the order of execution: a script on production with the
      exact command, a variable, a setting. None → omit the section.
    - **Check locally** — the part's `manual` checks at any risk, and the main paths when risk is High. None → omit the
-     section.
+     section. `docs/agents/product.md` «Checks» says `Users: live` → omit the section and write these checks into
+     the task folder's `local-check.md` (step 5): the pull request holds only what runs on production.
    - **Check steps** in `Check locally` and `After merge` are the minimum: one step per consequence that
      `plan-human.md` `Checks` names, flag off first, then flag on. One step changes every field it needs, saves once
      and reads the result once. Name the actor and the record by id. Start from the data as it is now: a repair of
@@ -69,6 +70,33 @@ Every call to the host is an operation of `docs/agents/git.md` «Pull requests»
 
    Done when the developer reads the part above `Agent notes` in a minute, without code, and knows what was done and
    why, and what to do before and after the merge. It holds no question and no request to review code.
+
+   The manual steps (`Before merge`, `Check locally`, `After merge`) use the manual check language of
+   `docs/agents/product.md` «Checks» when it names one.
+5. `Users: live` and local checks exist → write `.ai/tasks/<key>-N-*/local-check.md` in the manual check language of
+   `docs/agents/product.md` «Checks». A rerun of «Build» rewrites the file.
+
+   ```markdown
+   # <KEY>-N <part>: local check
+
+   ## Setup
+
+   1. <how to bring the app into the state: data, flag, setting, command → what you see>
+
+   ## Checks
+
+   1. <screen → action → expected result>
+
+   ## Break it
+
+   1. <failure to cause → how: the function to comment out, the remote response to replace → expected behaviour>
+   ```
+
+   - **Setup** — everything a check needs before its first step, in the order of execution. Records by id.
+   - **Checks** — the cases of `Check locally`, by the same rules for check steps.
+   - **Break it** — the edge cases of the diff that only a local run can cause safely: a remote service returns an
+     error, an empty answer or a timeout, a step fails halfway. Name the exact place to change and say to revert it
+     after the check. No such case → omit the section.
 
 ## Refresh after a push
 

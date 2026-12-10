@@ -17,6 +17,11 @@ The skills say «an actor» and mean these.
 ## Checks
 
 - A check is written as `<screen> → <action> → <expected result>`.
+- Users: <!-- fill: «none yet» — nobody uses production, a check runs locally or on staging | «live» — people use
+  production, local checks leave the pull request (`/merge-request` «Build»). -->
+- Manual check language: <!-- fill: the language of the local check file and of the manual steps in a pull request,
+  e.g. «Russian». Pick the language the developer reads without mistakes: a misread step on production costs more
+  than practice. | the pull request language -->
 - <!-- fill: what only a manual check shows, e.g. what the real Telegram chat renders, a real payment, the admin. -->
 - <!-- fill: the E2E actor and what drives it, e.g. «`buyer` plays the Покупатель through the real dispatcher», or
   «E2E scenarios: none». -->

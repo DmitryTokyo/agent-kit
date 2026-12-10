@@ -180,7 +180,8 @@ Fresh rules, on trial since 2026-12-01: not proven on real tasks yet.
   writes when a change alters what a request leaves in the stored state; `develop` and `tdd-develop` «Last ticket» run
   it. `contract/testing.md` gets «Integration tests».
 - **Pull request description:** `merge-request/description.md` — only what the diff and CI cannot say (a bold summary,
-  «Needs a human», «Deviations»), no PR on a red check, and «Refresh after a push». `git-commit-message` pushes a task
+  «Needs a human», «Deviations»), no PR on a red check, and «Refresh after a push». A product with live users
+  (`contract/product.md` «Checks») gets its local checks in `local-check.md` of the task folder, not in the PR. `git-commit-message` pushes a task
   branch that is already pushed and refreshes the description.
 - **Review:** `review-diff` reviews inline by default, asks how to review a diff over ~800 lines, runs the hygiene scan
   and a new test reviewer (`test-review.md`: red probe, refactoring probe) in the background.
