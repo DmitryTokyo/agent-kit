@@ -23,12 +23,11 @@ ls ~/.codex/sessions/*/*/*/rollout-*-"$CODEX_THREAD_ID".jsonl
 
 ## OpenCode
 
-OpenCode keeps sessions in a database. `opencode session list` lists the project's sessions, newest first; the
-current session is the newest one whose title matches this conversation. Export it to a file next to the report and
-pass that file as the log:
+The session ID is in `$OPENCODE_SESSION_ID`. OpenCode keeps sessions in a database, not in files. Export the session
+to a file in the report folder and pass that file as the log:
 
 ```bash
-opencode session export <session-id> > <report folder>/spec-review-<N>-log.json
+opencode session export "$OPENCODE_SESSION_ID" > <report folder>/spec-review-<N>-log.json
 ```
 
 ## Another harness

@@ -15,8 +15,8 @@ independent review followed by clarification and repair. A further review requir
 
 1. Find the log file of this session by [references/session-log.md](references/session-log.md). Done when you hold
    its absolute path and have read its last lines to confirm it is this conversation.
-2. Pick the report path: the task folder of the spec when it has one, else the working-files folder of
-   `docs/agents/issue-tracker.md` (`.ai/tmp/`), else `.tmp/` at the repository root. Name the file
+2. Pick the report folder by the repository's rules: `docs/agents/skills/spec-review.md`, else the rule for
+   working files in `docs/agents/issue-tracker.md`. The repository names no folder → ask the user. Name the file
    `spec-review-<N>.md`, where `<N>` is the next free round number.
 3. Launch a fresh, isolated reviewer (`docs/agents/harness.md` «Roles», strong tier) with this prompt: *"Read
    `<absolute path of references/reviewer.md>` and follow it for: spec and tickets `<exact paths or links>`, session

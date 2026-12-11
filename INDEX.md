@@ -23,6 +23,7 @@ installed.
 | --- | --- | --- |
 | `grill-one` | asks one question at a time to find gaps in a plan or an idea | nothing |
 | `grilling` | grills a plan in rounds of three questions, each with why it matters, options and a recommendation | `harness` (optional) |
+| `show-me` | shows the current topic as a small visual: pseudocode, a call tree, a diff, Mermaid or one HTML file | `issue-tracker` (optional) |
 | `spec-review` | a fresh reviewer checks a spec against the session's discussion log; then a round of questions and repairs | `harness`, `issue-tracker` (optional) |
 | `brainstorm` | open interview: what you want and why, before any design | `product` (optional) |
 | `recon` | maps unfamiliar code in a subagent, returns a short summary | `harness`, `stack`, `product` |
